@@ -1,0 +1,33 @@
+{
+  "orchestrationId": "a34bdd29-f9c5-467c-b016-4d158b35ff01",
+  "execution": {
+    "runs": [
+      {
+        "browser": "chromium",
+        "attempt": 1,
+        "status": "failed",
+        "duration": 20445,
+        "healing": {
+          "wasHealed": false,
+          "healedSuccessfully": false,
+          "strategy": "none"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild\n(node:45560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:45560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_a34bdd29.spec.ts:13:6 › AUTO_a34bdd29: Login and verify dashboard (12.6s)\n1) [chromium] › tests\\AUTO_a34bdd29.spec.ts:13:6 › AUTO_a34bdd29: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_a34bdd29.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_a34bdd29-AUTO-a34bdd29-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_a34bdd29-AUTO-a34bdd29-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_a34bdd29.spec.ts:13:6 › AUTO_a34bdd29: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+        }
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "failed": 1,
+      "healedRuns": 0,
+      "browsers": {
+        "chromium": "failed"
+      },
+      "failedBrowsers": 1
+    }
+  }
+}

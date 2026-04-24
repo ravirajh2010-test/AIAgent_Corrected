@@ -1,0 +1,1642 @@
+{
+  "key": "a6ea21cfb4a32ca1e08d31f426ddd13e",
+  "url": "www.roomipilot.com",
+  "title": "RoomiPilot - Property Management",
+  "name": "RoomiPilot_-_Property_Management",
+  "clickBeforeCapture": null,
+  "savedAt": "2026-04-22T08:14:33.400Z",
+  "totalPages": 5,
+  "pages": [
+    {
+      "url": "https://www.roomipilot.com",
+      "title": "RoomiPilot - Property Management",
+      "metadata": {
+        "title": "RoomiPilot - Property Management",
+        "url": "https://www.roomipilot.com/",
+        "description": "",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 1978
+        }
+      },
+      "accessibilityTree": [],
+      "interactiveElements": [
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "flex items-center gap-2 shrink-0",
+          "text": "RoomiPilot",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 16,
+            "y": 14,
+            "width": 155,
+            "height": 36
+          },
+          "outerHtml": "<a class=\"flex items-center gap-2 shrink-0\" href=\"/\"><img src=\"/images/roomipilot-logo.png\" alt=\"RoomiPilot\" class=\"h-9 w-9\"><span class=\"text-xl font-extrabold truncate\"><span>Roomi<span class=\"text-brand-400\">Pilot</span></span></span></a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Contact Us",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/contact",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 787,
+            "y": 12,
+            "width": 109,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/contact\">Contact Us</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 900,
+            "y": 12,
+            "width": 71,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/login\">Login</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20",
+          "text": "List Your PG",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 975,
+            "y": 12,
+            "width": 119,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20\" href=\"/onboarding\">List Your PG</a>"
+        },
+        {
+          "tag": "button",
+          "type": "submit",
+          "id": null,
+          "name": null,
+          "className": "p-2 rounded-lg hover:bg-white/10 transition-colors",
+          "text": "",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": "Toggle dark mode",
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1106,
+            "y": 14,
+            "width": 36,
+            "height": 36
+          },
+          "outerHtml": "<button class=\"p-2 rounded-lg hover:bg-white/10 transition-colors\" aria-label=\"Toggle dark mode\"><svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"w-5 h-5 text-slate-300\"><path stroke-linecap=\"r"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "INGBP",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "IN",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1154,
+            "y": 18,
+            "width": 56,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"IN\" class=\"bg-white text-gray-800\">IN</option><option value=\"UK\" class=\"bg-white text-gray-800\">GBP</option></select>"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "ENతెहि",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "en",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1214,
+            "y": 18,
+            "width": 50,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"en\" class=\"bg-white text-gray-800\">EN</option><option value=\"te\" class=\"bg-white text-gray-800\">తె</option><option value=\"hi\" cla"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg shadow-brand-500/30 text-center",
+          "text": "Register Your Business",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 16,
+            "y": 528,
+            "width": 232,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg shadow-brand-500/30 text-center\" href=\"/onboarding\">Register Your Business</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "border-2 border-brand-400 text-brand-400 hover:bg-brand-400/10 font-bold py-3 px-8 rounded-xl transition text-center",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 264,
+            "y": 528,
+            "width": 110,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"border-2 border-brand-400 text-brand-400 hover:bg-brand-400/10 font-bold py-3 px-8 rounded-xl transition text-center\" href=\"/login\">Login</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-10 rounded-xl transition shadow-lg shadow-brand-500/30",
+          "text": "Register Your Business",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 445,
+            "y": 1670,
+            "width": 248,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-10 rounded-xl transition shadow-lg shadow-brand-500/30\" href=\"/onboarding\">Register Your Business</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "border-2 border-white/30 text-white hover:bg-white/10 font-bold py-3 px-10 rounded-xl transition",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 709,
+            "y": 1670,
+            "width": 126,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"border-2 border-white/30 text-white hover:bg-white/10 font-bold py-3 px-10 rounded-xl transition\" href=\"/login\">Login</a>"
+        }
+      ],
+      "forms": [],
+      "navigation": {
+        "links": [
+          {
+            "text": "RoomiPilot",
+            "href": "https://www.roomipilot.com/",
+            "ariaLabel": null
+          },
+          {
+            "text": "Contact Us",
+            "href": "https://www.roomipilot.com/contact",
+            "ariaLabel": null
+          },
+          {
+            "text": "Login",
+            "href": "https://www.roomipilot.com/login",
+            "ariaLabel": null
+          },
+          {
+            "text": "List Your PG",
+            "href": "https://www.roomipilot.com/onboarding",
+            "ariaLabel": null
+          }
+        ]
+      },
+      "screenshot": {
+        "path": "G:\\Professional(G)\\AiAgent\\backend\\uploads\\screenshots\\page_1776845650434_https___www_roomipilot_com.png",
+        "filename": "page_1776845650434_https___www_roomipilot_com.png"
+      },
+      "timestamp": "2026-04-22T08:14:11.381Z"
+    },
+    {
+      "url": "https://www.roomipilot.com/",
+      "title": "RoomiPilot - Property Management",
+      "metadata": {
+        "title": "RoomiPilot - Property Management",
+        "url": "https://www.roomipilot.com/",
+        "description": "",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 1978
+        }
+      },
+      "accessibilityTree": [],
+      "interactiveElements": [
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "flex items-center gap-2 shrink-0",
+          "text": "RoomiPilot",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 16,
+            "y": 14,
+            "width": 155,
+            "height": 36
+          },
+          "outerHtml": "<a class=\"flex items-center gap-2 shrink-0\" href=\"/\"><img src=\"/images/roomipilot-logo.png\" alt=\"RoomiPilot\" class=\"h-9 w-9\"><span class=\"text-xl font-extrabold truncate\"><span>Roomi<span class=\"text-brand-400\">Pilot</span></span></span></a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Contact Us",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/contact",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 787,
+            "y": 12,
+            "width": 109,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/contact\">Contact Us</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 900,
+            "y": 12,
+            "width": 71,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/login\">Login</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20",
+          "text": "List Your PG",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 975,
+            "y": 12,
+            "width": 119,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20\" href=\"/onboarding\">List Your PG</a>"
+        },
+        {
+          "tag": "button",
+          "type": "submit",
+          "id": null,
+          "name": null,
+          "className": "p-2 rounded-lg hover:bg-white/10 transition-colors",
+          "text": "",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": "Toggle dark mode",
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1106,
+            "y": 14,
+            "width": 36,
+            "height": 36
+          },
+          "outerHtml": "<button class=\"p-2 rounded-lg hover:bg-white/10 transition-colors\" aria-label=\"Toggle dark mode\"><svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"w-5 h-5 text-slate-300\"><path stroke-linecap=\"r"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "INGBP",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "IN",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1154,
+            "y": 18,
+            "width": 56,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"IN\" class=\"bg-white text-gray-800\">IN</option><option value=\"UK\" class=\"bg-white text-gray-800\">GBP</option></select>"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "ENతెहि",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "en",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1214,
+            "y": 18,
+            "width": 50,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"en\" class=\"bg-white text-gray-800\">EN</option><option value=\"te\" class=\"bg-white text-gray-800\">తె</option><option value=\"hi\" cla"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg shadow-brand-500/30 text-center",
+          "text": "Register Your Business",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 16,
+            "y": 528,
+            "width": 232,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg shadow-brand-500/30 text-center\" href=\"/onboarding\">Register Your Business</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "border-2 border-brand-400 text-brand-400 hover:bg-brand-400/10 font-bold py-3 px-8 rounded-xl transition text-center",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 264,
+            "y": 528,
+            "width": 110,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"border-2 border-brand-400 text-brand-400 hover:bg-brand-400/10 font-bold py-3 px-8 rounded-xl transition text-center\" href=\"/login\">Login</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-10 rounded-xl transition shadow-lg shadow-brand-500/30",
+          "text": "Register Your Business",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 445,
+            "y": 1670,
+            "width": 248,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-10 rounded-xl transition shadow-lg shadow-brand-500/30\" href=\"/onboarding\">Register Your Business</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "border-2 border-white/30 text-white hover:bg-white/10 font-bold py-3 px-10 rounded-xl transition",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 709,
+            "y": 1670,
+            "width": 126,
+            "height": 52
+          },
+          "outerHtml": "<a class=\"border-2 border-white/30 text-white hover:bg-white/10 font-bold py-3 px-10 rounded-xl transition\" href=\"/login\">Login</a>"
+        }
+      ],
+      "forms": [],
+      "navigation": {
+        "links": [
+          {
+            "text": "RoomiPilot",
+            "href": "https://www.roomipilot.com/",
+            "ariaLabel": null
+          },
+          {
+            "text": "Contact Us",
+            "href": "https://www.roomipilot.com/contact",
+            "ariaLabel": null
+          },
+          {
+            "text": "Login",
+            "href": "https://www.roomipilot.com/login",
+            "ariaLabel": null
+          },
+          {
+            "text": "List Your PG",
+            "href": "https://www.roomipilot.com/onboarding",
+            "ariaLabel": null
+          }
+        ]
+      },
+      "screenshot": {
+        "path": "G:\\Professional(G)\\AiAgent\\backend\\uploads\\screenshots\\page_1776845652122_https___www_roomipilot_com_.png",
+        "filename": "page_1776845652122_https___www_roomipilot_com_.png"
+      },
+      "timestamp": "2026-04-22T08:14:13.372Z"
+    },
+    {
+      "url": "https://www.roomipilot.com/contact",
+      "title": "RoomiPilot - Property Management",
+      "metadata": {
+        "title": "RoomiPilot - Property Management",
+        "url": "https://www.roomipilot.com/contact",
+        "description": "",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 828
+        }
+      },
+      "accessibilityTree": [],
+      "interactiveElements": [
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "flex items-center gap-2 shrink-0",
+          "text": "RoomiPilot",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 16,
+            "y": 14,
+            "width": 155,
+            "height": 36
+          },
+          "outerHtml": "<a class=\"flex items-center gap-2 shrink-0\" href=\"/\"><img src=\"/images/roomipilot-logo.png\" alt=\"RoomiPilot\" class=\"h-9 w-9\"><span class=\"text-xl font-extrabold truncate\"><span>Roomi<span class=\"text-brand-400\">Pilot</span></span></span></a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Contact Us",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/contact",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 787,
+            "y": 12,
+            "width": 109,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/contact\">Contact Us</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 900,
+            "y": 12,
+            "width": 71,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/login\">Login</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20",
+          "text": "List Your PG",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 975,
+            "y": 12,
+            "width": 119,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20\" href=\"/onboarding\">List Your PG</a>"
+        },
+        {
+          "tag": "button",
+          "type": "submit",
+          "id": null,
+          "name": null,
+          "className": "p-2 rounded-lg hover:bg-white/10 transition-colors",
+          "text": "",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": "Toggle dark mode",
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1106,
+            "y": 14,
+            "width": 36,
+            "height": 36
+          },
+          "outerHtml": "<button class=\"p-2 rounded-lg hover:bg-white/10 transition-colors\" aria-label=\"Toggle dark mode\"><svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"w-5 h-5 text-slate-300\"><path stroke-linecap=\"r"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "INGBP",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "IN",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1154,
+            "y": 18,
+            "width": 56,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"IN\" class=\"bg-white text-gray-800\">IN</option><option value=\"UK\" class=\"bg-white text-gray-800\">GBP</option></select>"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "ENతెहि",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "en",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1214,
+            "y": 18,
+            "width": 50,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"en\" class=\"bg-white text-gray-800\">EN</option><option value=\"te\" class=\"bg-white text-gray-800\">తె</option><option value=\"hi\" cla"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "id": null,
+          "name": "name",
+          "className": "w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 px-4 px-4 py-2.5",
+          "text": "",
+          "placeholder": "Enter your full name",
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 217,
+            "y": 245,
+            "width": 382,
+            "height": 46
+          },
+          "outerHtml": "<input required=\"\" class=\"w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:"
+        },
+        {
+          "tag": "input",
+          "type": "email",
+          "id": null,
+          "name": "email",
+          "className": "w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 px-4 px-4 py-2.5",
+          "text": "",
+          "placeholder": "Enter your email address",
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 217,
+            "y": 335,
+            "width": 382,
+            "height": 46
+          },
+          "outerHtml": "<input required=\"\" class=\"w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:"
+        },
+        {
+          "tag": "input",
+          "type": "tel",
+          "id": null,
+          "name": "phone",
+          "className": "w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 px-4 px-4 py-2.5",
+          "text": "",
+          "placeholder": "Enter your phone number",
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 217,
+            "y": 425,
+            "width": 382,
+            "height": 46
+          },
+          "outerHtml": "<input required=\"\" class=\"w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:"
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "id": null,
+          "name": "message",
+          "className": "w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 px-4 px-4 py-2.5",
+          "text": "",
+          "placeholder": "Tell us how we can help you...",
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 217,
+            "y": 515,
+            "width": 382,
+            "height": 118
+          },
+          "outerHtml": "<textarea required=\"\" class=\"w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 da"
+        },
+        {
+          "tag": "button",
+          "type": "submit",
+          "id": null,
+          "name": null,
+          "className": "inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm hover:shadow-brand-500/25 hover:shadow-md focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 w-full cursor-pointer",
+          "text": "Send Message",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 217,
+            "y": 659,
+            "width": 382,
+            "height": 40
+          },
+          "outerHtml": "<button type=\"submit\" class=\"inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm hover:shadow-brand-500/25 hover:shadow-md focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 w-full cursor-"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "text-brand-600 hover:underline font-medium",
+          "text": "support@roomipilot.com",
+          "placeholder": null,
+          "href": "mailto:support@roomipilot.com",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 741,
+            "y": 298,
+            "width": 184,
+            "height": 21
+          },
+          "outerHtml": "<a href=\"mailto:support@roomipilot.com\" class=\"text-brand-600 hover:underline font-medium\">support@roomipilot.com</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "text-brand-600 hover:underline font-medium",
+          "text": "07719427089",
+          "placeholder": null,
+          "href": "tel:+917719427089",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 741,
+            "y": 370,
+            "width": 95,
+            "height": 21
+          },
+          "outerHtml": "<a href=\"tel:+917719427089\" class=\"text-brand-600 hover:underline font-medium\">07719427089</a>"
+        },
+        {
+          "tag": "button",
+          "type": "button",
+          "id": null,
+          "name": null,
+          "className": "inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-slate-100 text-slate-700 hover:bg-slate-200 active:bg-slate-300 dark:bg-dark-700 dark:text-slate-200 dark:hover:bg-slate-700 focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 cursor-pointer",
+          "text": "Back",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 609,
+            "y": 756,
+            "width": 62,
+            "height": 40
+          },
+          "outerHtml": "<button type=\"button\" class=\"inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-slate-100 text-slate-700 hover:bg-slate-200 active:bg-slate-300 dark:bg-dark-700 dark:text-slate-200 dark:hover:bg-slate-700 focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 c"
+        }
+      ],
+      "forms": [
+        {
+          "index": 0,
+          "action": "https://www.roomipilot.com/contact",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "name",
+              "id": null,
+              "placeholder": "Enter your full name",
+              "required": true,
+              "label": null,
+              "ariaLabel": null
+            },
+            {
+              "tag": "input",
+              "type": "email",
+              "name": "email",
+              "id": null,
+              "placeholder": "Enter your email address",
+              "required": true,
+              "label": null,
+              "ariaLabel": null
+            },
+            {
+              "tag": "input",
+              "type": "tel",
+              "name": "phone",
+              "id": null,
+              "placeholder": "Enter your phone number",
+              "required": true,
+              "label": null,
+              "ariaLabel": null
+            },
+            {
+              "tag": "textarea",
+              "type": "textarea",
+              "name": "message",
+              "id": null,
+              "placeholder": "Tell us how we can help you...",
+              "required": true,
+              "label": null,
+              "ariaLabel": null
+            }
+          ],
+          "submitButton": {
+            "text": "Send Message",
+            "tag": "button"
+          }
+        }
+      ],
+      "navigation": {
+        "links": [
+          {
+            "text": "RoomiPilot",
+            "href": "https://www.roomipilot.com/",
+            "ariaLabel": null
+          },
+          {
+            "text": "Contact Us",
+            "href": "https://www.roomipilot.com/contact",
+            "ariaLabel": null
+          },
+          {
+            "text": "Login",
+            "href": "https://www.roomipilot.com/login",
+            "ariaLabel": null
+          },
+          {
+            "text": "List Your PG",
+            "href": "https://www.roomipilot.com/onboarding",
+            "ariaLabel": null
+          }
+        ]
+      },
+      "screenshot": {
+        "path": "G:\\Professional(G)\\AiAgent\\backend\\uploads\\screenshots\\page_1776845654453_https___www_roomipilot_com_contact.png",
+        "filename": "page_1776845654453_https___www_roomipilot_com_contact.png"
+      },
+      "timestamp": "2026-04-22T08:14:14.783Z"
+    },
+    {
+      "url": "https://www.roomipilot.com/login",
+      "title": "RoomiPilot - Property Management",
+      "metadata": {
+        "title": "RoomiPilot - Property Management",
+        "url": "https://www.roomipilot.com/login",
+        "description": "",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 848
+        }
+      },
+      "accessibilityTree": [],
+      "interactiveElements": [
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "flex items-center gap-2 shrink-0",
+          "text": "RoomiPilot",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 16,
+            "y": 14,
+            "width": 155,
+            "height": 36
+          },
+          "outerHtml": "<a class=\"flex items-center gap-2 shrink-0\" href=\"/\"><img src=\"/images/roomipilot-logo.png\" alt=\"RoomiPilot\" class=\"h-9 w-9\"><span class=\"text-xl font-extrabold truncate\"><span>Roomi<span class=\"text-brand-400\">Pilot</span></span></span></a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Contact Us",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/contact",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 787,
+            "y": 12,
+            "width": 109,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/contact\">Contact Us</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 900,
+            "y": 12,
+            "width": 71,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/login\">Login</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20",
+          "text": "List Your PG",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 975,
+            "y": 12,
+            "width": 119,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20\" href=\"/onboarding\">List Your PG</a>"
+        },
+        {
+          "tag": "button",
+          "type": "submit",
+          "id": null,
+          "name": null,
+          "className": "p-2 rounded-lg hover:bg-white/10 transition-colors",
+          "text": "",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": "Toggle dark mode",
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1106,
+            "y": 14,
+            "width": 36,
+            "height": 36
+          },
+          "outerHtml": "<button class=\"p-2 rounded-lg hover:bg-white/10 transition-colors\" aria-label=\"Toggle dark mode\"><svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"w-5 h-5 text-slate-300\"><path stroke-linecap=\"r"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "INGBP",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "IN",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1154,
+            "y": 18,
+            "width": 56,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"IN\" class=\"bg-white text-gray-800\">IN</option><option value=\"UK\" class=\"bg-white text-gray-800\">GBP</option></select>"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "ENతెहि",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "en",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1214,
+            "y": 18,
+            "width": 50,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"en\" class=\"bg-white text-gray-800\">EN</option><option value=\"te\" class=\"bg-white text-gray-800\">తె</option><option value=\"hi\" cla"
+        },
+        {
+          "tag": "input",
+          "type": "email",
+          "id": null,
+          "name": null,
+          "className": "w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 px-4 px-4 py-2.5",
+          "text": "",
+          "placeholder": "you@example.com",
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 672,
+            "y": 339,
+            "width": 383,
+            "height": 46
+          },
+          "outerHtml": "<input required=\"\" class=\"w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:"
+        },
+        {
+          "tag": "input",
+          "type": "password",
+          "id": null,
+          "name": null,
+          "className": "w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 px-4 px-4 py-2.5",
+          "text": "",
+          "placeholder": "••••••••",
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 672,
+            "y": 425,
+            "width": 383,
+            "height": 46
+          },
+          "outerHtml": "<input required=\"\" class=\"w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "id": null,
+          "name": null,
+          "className": "w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate-600 px-4 px-4 py-2.5",
+          "text": "",
+          "placeholder": "e.g. bajrang-hostels",
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 672,
+            "y": 511,
+            "width": 383,
+            "height": 46
+          },
+          "outerHtml": "<input class=\"w-full rounded-xl border bg-white dark:bg-dark-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 border-slate-300 dark:border-slate"
+        },
+        {
+          "tag": "button",
+          "type": "submit",
+          "id": null,
+          "name": null,
+          "className": "inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm hover:shadow-brand-500/25 hover:shadow-md focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 w-full cursor-pointer",
+          "text": "Login",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 672,
+            "y": 573,
+            "width": 383,
+            "height": 40
+          },
+          "outerHtml": "<button type=\"submit\" class=\"inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm hover:shadow-brand-500/25 hover:shadow-md focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 w-full cursor-"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "text-brand-500 hover:text-brand-600 font-bold",
+          "text": "Register your business",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 856,
+            "y": 638,
+            "width": 168,
+            "height": 21
+          },
+          "outerHtml": "<a class=\"text-brand-500 hover:text-brand-600 font-bold\" href=\"/onboarding\">Register your business</a>"
+        }
+      ],
+      "forms": [
+        {
+          "index": 0,
+          "action": "https://www.roomipilot.com/login",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "email",
+              "name": null,
+              "id": null,
+              "placeholder": "you@example.com",
+              "required": true,
+              "label": null,
+              "ariaLabel": null
+            },
+            {
+              "tag": "input",
+              "type": "password",
+              "name": null,
+              "id": null,
+              "placeholder": "••••••••",
+              "required": true,
+              "label": null,
+              "ariaLabel": null
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "name": null,
+              "id": null,
+              "placeholder": "e.g. bajrang-hostels",
+              "required": false,
+              "label": null,
+              "ariaLabel": null
+            }
+          ],
+          "submitButton": {
+            "text": "Login",
+            "tag": "button"
+          }
+        }
+      ],
+      "navigation": {
+        "links": [
+          {
+            "text": "RoomiPilot",
+            "href": "https://www.roomipilot.com/",
+            "ariaLabel": null
+          },
+          {
+            "text": "Contact Us",
+            "href": "https://www.roomipilot.com/contact",
+            "ariaLabel": null
+          },
+          {
+            "text": "Login",
+            "href": "https://www.roomipilot.com/login",
+            "ariaLabel": null
+          },
+          {
+            "text": "List Your PG",
+            "href": "https://www.roomipilot.com/onboarding",
+            "ariaLabel": null
+          }
+        ]
+      },
+      "screenshot": {
+        "path": "G:\\Professional(G)\\AiAgent\\backend\\uploads\\screenshots\\page_1776845655798_https___www_roomipilot_com_login.png",
+        "filename": "page_1776845655798_https___www_roomipilot_com_login.png"
+      },
+      "timestamp": "2026-04-22T08:14:16.351Z"
+    },
+    {
+      "url": "https://www.roomipilot.com/onboarding",
+      "title": "RoomiPilot - Property Management",
+      "metadata": {
+        "title": "RoomiPilot - Property Management",
+        "url": "https://www.roomipilot.com/onboarding",
+        "description": "",
+        "viewport": {
+          "width": 1280,
+          "height": 720,
+          "scrollHeight": 1066
+        }
+      },
+      "accessibilityTree": [],
+      "interactiveElements": [
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "flex items-center gap-2 shrink-0",
+          "text": "RoomiPilot",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 16,
+            "y": 14,
+            "width": 155,
+            "height": 36
+          },
+          "outerHtml": "<a class=\"flex items-center gap-2 shrink-0\" href=\"/\"><img src=\"/images/roomipilot-logo.png\" alt=\"RoomiPilot\" class=\"h-9 w-9\"><span class=\"text-xl font-extrabold truncate\"><span>Roomi<span class=\"text-brand-400\">Pilot</span></span></span></a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Contact Us",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/contact",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 787,
+            "y": 12,
+            "width": 109,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/contact\">Contact Us</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150",
+          "text": "Login",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 900,
+            "y": 12,
+            "width": 71,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"hover:bg-white/10 px-4 py-2 rounded-lg transition-colors duration-150\" href=\"/login\">Login</a>"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20",
+          "text": "List Your PG",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/onboarding",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 975,
+            "y": 12,
+            "width": 119,
+            "height": 40
+          },
+          "outerHtml": "<a class=\"bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg transition-colors font-medium shadow-md shadow-brand-500/20\" href=\"/onboarding\">List Your PG</a>"
+        },
+        {
+          "tag": "button",
+          "type": "submit",
+          "id": null,
+          "name": null,
+          "className": "p-2 rounded-lg hover:bg-white/10 transition-colors",
+          "text": "",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": "Toggle dark mode",
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1106,
+            "y": 14,
+            "width": 36,
+            "height": 36
+          },
+          "outerHtml": "<button class=\"p-2 rounded-lg hover:bg-white/10 transition-colors\" aria-label=\"Toggle dark mode\"><svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\" class=\"w-5 h-5 text-slate-300\"><path stroke-linecap=\"r"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "INGBP",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "IN",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1154,
+            "y": 18,
+            "width": 56,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"IN\" class=\"bg-white text-gray-800\">IN</option><option value=\"UK\" class=\"bg-white text-gray-800\">GBP</option></select>"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "id": null,
+          "name": null,
+          "className": "px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer",
+          "text": "ENతెहि",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": "en",
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 1214,
+            "y": 18,
+            "width": 50,
+            "height": 28
+          },
+          "outerHtml": "<select class=\"px-1.5 py-1 bg-brand-600 text-white border border-brand-400 rounded focus:outline-none focus:ring-1 focus:ring-white text-xs cursor-pointer\"><option value=\"en\" class=\"bg-white text-gray-800\">EN</option><option value=\"te\" class=\"bg-white text-gray-800\">తె</option><option value=\"hi\" cla"
+        },
+        {
+          "tag": "button",
+          "type": "button",
+          "id": null,
+          "name": null,
+          "className": "inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm hover:shadow-brand-500/25 hover:shadow-md focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 w-full cursor-pointer mt-6",
+          "text": "Continue",
+          "placeholder": null,
+          "href": null,
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "disabled": false,
+          "visible": true,
+          "boundingBox": {
+            "x": 289,
+            "y": 881,
+            "width": 702,
+            "height": 40
+          },
+          "outerHtml": "<button type=\"button\" class=\"inline-flex items-center justify-center font-semibold transition-all duration-150 select-none bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm hover:shadow-brand-500/25 hover:shadow-md focus-ring px-4 py-2.5 text-sm rounded-xl gap-2 w-full cursor-"
+        },
+        {
+          "tag": "a",
+          "type": null,
+          "id": null,
+          "name": null,
+          "className": "text-brand-500 hover:text-brand-600 font-bold",
+          "text": "Login here",
+          "placeholder": null,
+          "href": "https://www.roomipilot.com/login",
+          "ariaLabel": null,
+          "ariaRole": null,
+          "dataTestId": null,
+          "value": null,
+          "visible": true,
+          "boundingBox": {
+            "x": 692,
+            "y": 979,
+            "width": 80,
+            "height": 21
+          },
+          "outerHtml": "<a class=\"text-brand-500 hover:text-brand-600 font-bold\" href=\"/login\">Login here</a>"
+        }
+      ],
+      "forms": [],
+      "navigation": {
+        "links": [
+          {
+            "text": "RoomiPilot",
+            "href": "https://www.roomipilot.com/",
+            "ariaLabel": null
+          },
+          {
+            "text": "Contact Us",
+            "href": "https://www.roomipilot.com/contact",
+            "ariaLabel": null
+          },
+          {
+            "text": "Login",
+            "href": "https://www.roomipilot.com/login",
+            "ariaLabel": null
+          },
+          {
+            "text": "List Your PG",
+            "href": "https://www.roomipilot.com/onboarding",
+            "ariaLabel": null
+          }
+        ]
+      },
+      "screenshot": {
+        "path": "G:\\Professional(G)\\AiAgent\\backend\\uploads\\screenshots\\page_1776845657456_https___www_roomipilot_com_onboarding.png",
+        "filename": "page_1776845657456_https___www_roomipilot_com_onboarding.png"
+      },
+      "timestamp": "2026-04-22T08:14:17.845Z"
+    }
+  ]
+}

@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "e7d244dc-5e37-4f67-af5e-2b696b83d8e1",
+    "status": "failed",
+    "request": {
+      "manualRequirement": "Login and verify dashboard",
+      "runMode": "single",
+      "outputMode": "both",
+      "healMaxAttempts": 4,
+      "idType": "workItemId",
+      "sourceType": "manual",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "appUrl": "http://localhost:5173",
+      "frameworkName": "POM_Nov25",
+      "idValue": ""
+    },
+    "startedAt": "2026-04-21T12:13:06.518Z",
+    "updatedAt": "2026-04-21T12:14:31.857Z",
+    "finishedAt": "2026-04-21T12:14:31.856Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_e7d244dc.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_e7d244dc.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 5530,
+          "healing": null
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 5253,
+          "healing": null
+        },
+        {
+          "browser": "chromium",
+          "attempt": 3,
+          "status": "failed",
+          "duration": 5115,
+          "healing": null
+        },
+        {
+          "browser": "chromium",
+          "attempt": 4,
+          "status": "failed",
+          "duration": 5061,
+          "healing": null
+        },
+        {
+          "browser": "firefox",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 4794,
+          "healing": null
+        },
+        {
+          "browser": "firefox",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 4955,
+          "healing": null
+        },
+        {
+          "browser": "firefox",
+          "attempt": 3,
+          "status": "failed",
+          "duration": 5093,
+          "healing": null
+        },
+        {
+          "browser": "firefox",
+          "attempt": 4,
+          "status": "failed",
+          "duration": 4828,
+          "healing": null
+        },
+        {
+          "browser": "webkit",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 4853,
+          "healing": null
+        },
+        {
+          "browser": "webkit",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 4824,
+          "healing": null
+        },
+        {
+          "browser": "webkit",
+          "attempt": 3,
+          "status": "failed",
+          "duration": 4969,
+          "healing": null
+        },
+        {
+          "browser": "webkit",
+          "attempt": 4,
+          "status": "failed",
+          "duration": 4613,
+          "healing": null
+        }
+      ],
+      "summary": {
+        "total": 12,
+        "failed": 12,
+        "healedRuns": 0
+      }
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\e7d244dc-5e37-4f67-af5e-2b696b83d8e1.json",
+      "pagesCaptured": 11
+    }
+  },
+  {
+    "id": "a93a30e3-5253-474d-9d7b-8f4a8f69cf3f",
+    "status": "failed",
+    "request": {
+      "frameworkName": "POM_Nov25",
+      "sourceType": "manual",
+      "idType": "workItemId",
+      "defaultPassword": "QaAgent@1234",
+      "outputMode": "both",
+      "browsers": [
+        "chromium"
+      ],
+      "idValue": "",
+      "defaultEmail": "qa.user@example.com",
+      "manualRequirement": "Login and verify dashboard",
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "healMaxAttempts": 4,
+      "appUrl": "http://localhost:5173",
+      "runMode": "single"
+    },
+    "startedAt": "2026-04-21T12:17:59.755Z",
+    "updatedAt": "2026-04-21T12:18:38.601Z",
+    "finishedAt": "2026-04-21T12:18:38.600Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_a93a30e3.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_a93a30e3.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 4859,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 4565,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "locator-updates"
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 3,
+          "status": "failed",
+          "duration": 4529,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "wait-sync-adjustments"
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 4,
+          "status": "failed",
+          "duration": 4647,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "minor-flow-branching"
+          }
+        }
+      ],
+      "summary": {
+        "total": 4,
+        "failed": 4,
+        "healedRuns": 0
+      }
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\a93a30e3-5253-474d-9d7b-8f4a8f69cf3f.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\a93a30e3-5253-474d-9d7b-8f4a8f69cf3f.json"
+    }
+  },
+  {
+    "id": "c9de068e-0844-43c3-862e-0994a366ee68",
+    "status": "failed",
+    "request": {
+      "frameworkName": "POM_Nov25",
+      "sourceType": "manual",
+      "idType": "workItemId",
+      "defaultPassword": "QaAgent@1234",
+      "outputMode": "both",
+      "browsers": [
+        "chromium"
+      ],
+      "idValue": "",
+      "defaultEmail": "qa.user@example.com",
+      "manualRequirement": "Login and verify dashboard",
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "healMaxAttempts": 4,
+      "appUrl": "http://localhost:5173",
+      "runMode": "single"
+    },
+    "startedAt": "2026-04-21T12:19:20.730Z",
+    "updatedAt": "2026-04-21T12:19:59.631Z",
+    "finishedAt": "2026-04-21T12:19:59.627Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 4581,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 4660,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "locator-updates"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 3,
+          "status": "failed",
+          "duration": 4514,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "wait-sync-adjustments"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 4,
+          "status": "failed",
+          "duration": 4402,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "minor-flow-branching"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+          }
+        }
+      ],
+      "summary": {
+        "total": 4,
+        "failed": 4,
+        "healedRuns": 0
+      }
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\c9de068e-0844-43c3-862e-0994a366ee68.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\c9de068e-0844-43c3-862e-0994a366ee68.json"
+    }
+  },
+  {
+    "id": "4c4c4cc4-0884-4e02-853b-22bf45c4daf5",
+    "status": "failed",
+    "request": {
+      "frameworkName": "POM_Nov25",
+      "sourceType": "manual",
+      "idType": "workItemId",
+      "defaultPassword": "QaAgent@1234",
+      "outputMode": "both",
+      "browsers": [
+        "chromium"
+      ],
+      "idValue": "",
+      "defaultEmail": "qa.user@example.com",
+      "manualRequirement": "Login and verify dashboard",
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "healMaxAttempts": 4,
+      "appUrl": "http://localhost:5173",
+      "runMode": "single"
+    },
+    "startedAt": "2026-04-21T12:20:16.237Z",
+    "updatedAt": "2026-04-21T12:21:58.068Z",
+    "finishedAt": "2026-04-21T12:21:58.066Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 27789,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`\n(node:57536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:57536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard (20.0s)\n1) [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 19671,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "locator-updates"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }\n(node:64656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:64656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: 🔄 add secrets lifecycle management: https://dotenvx.com/ops\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard (12.3s)\n1) [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 3,
+          "status": "failed",
+          "duration": 19991,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "wait-sync-adjustments"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com\n(node:68228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:68228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard (12.3s)\n1) [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 4,
+          "status": "failed",
+          "duration": 8376,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "minor-flow-branching"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": "click",
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🔑 add access controls to secrets: https://dotenvx.com/ops\nReferenceError: page is not defined\nat AUTO_4c4c4cc4.spec.ts:23\n21 |\n22 | // optional branch guard\n> 23 | await page.getByRole('button', { name: /accept|continue|ok/i }).first().click({ timeout: 2000 }).catch(() => {});\n| ^\n24 |\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:23:1\nHealing failed: Could not parse LLM response: I'm unable to suggest a new selector because the error indicates that the variable `page` is not defined in your test script, which is a different issue than a selector problem. You need to ensure tha\nReverted 1 file(s) to original state"
+          }
+        }
+      ],
+      "summary": {
+        "total": 4,
+        "failed": 4,
+        "healedRuns": 0
+      }
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\4c4c4cc4-0884-4e02-853b-22bf45c4daf5.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\4c4c4cc4-0884-4e02-853b-22bf45c4daf5.json"
+    }
+  },
+  {
+    "id": "dc63f2b8-afab-4233-8ce1-604744287679",
+    "status": "failed",
+    "request": {
+      "manualRequirement": "Login and verify dashboard",
+      "runMode": "single",
+      "outputMode": "both",
+      "healMaxAttempts": 4,
+      "idType": "workItemId",
+      "sourceType": "manual",
+      "browsers": [
+        "chromium"
+      ],
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "appUrl": "http://localhost:5173",
+      "frameworkName": "POM_Nov25",
+      "idValue": ""
+    },
+    "startedAt": "2026-04-21T12:24:47.628Z",
+    "updatedAt": "2026-04-21T12:25:51.845Z",
+    "finishedAt": "2026-04-21T12:25:51.841Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_dc63f2b8.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_dc63f2b8.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 19335,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`\n(node:67624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:67624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard (12.1s)\n1) [chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_dc63f2b8.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_dc63f2b8-AUTO-dc63f2b8-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_dc63f2b8-AUTO-dc63f2b8-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "passed",
+          "duration": 19587,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": true,
+            "strategy": "locator-updates"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: ⚙️  suppress all logs with { quiet: true }\n(node:67668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:67668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nok 1 [chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard (11.9s)"
+          }
+        }
+      ],
+      "summary": {
+        "total": 2,
+        "failed": 1,
+        "healedRuns": 1
+      }
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\dc63f2b8-afab-4233-8ce1-604744287679.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\dc63f2b8-afab-4233-8ce1-604744287679.json"
+    }
+  },
+  {
+    "id": "f0f1d572-c61b-4189-8b65-1501c0679b33",
+    "status": "failed",
+    "request": {
+      "manualRequirement": "Login and verify dashboard",
+      "runMode": "single",
+      "outputMode": "both",
+      "healMaxAttempts": 2,
+      "idType": "workItemId",
+      "sourceType": "manual",
+      "browsers": [
+        "chromium"
+      ],
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "appUrl": "http://localhost:5173",
+      "frameworkName": "POM_Nov25",
+      "idValue": ""
+    },
+    "startedAt": "2026-04-21T12:49:50.333Z",
+    "updatedAt": "2026-04-21T12:50:25.130Z",
+    "finishedAt": "2026-04-21T12:50:25.129Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_f0f1d572.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_f0f1d572.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_f0f1d572.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 5037,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nError: Cannot find module 'G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\utility\\customFixtures.js' imported from G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_f0f1d572.spec.ts\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 4490,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "locator-updates"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nError: Cannot find module 'G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\utility\\customFixtures.js' imported from G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_f0f1d572.spec.ts\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        }
+      ],
+      "summary": {
+        "total": 2,
+        "failed": 2,
+        "healedRuns": 0,
+        "browsers": {
+          "chromium": "failed"
+        },
+        "failedBrowsers": 1
+      }
+    },
+    "lifecycle": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_f0f1d572.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_f0f1d572.spec.ts",
+      "savedFiles": [],
+      "outputMode": "both",
+      "promoted": false,
+      "deletedGenerated": true
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\f0f1d572-c61b-4189-8b65-1501c0679b33.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\f0f1d572-c61b-4189-8b65-1501c0679b33.json"
+    }
+  },
+  {
+    "id": "aedb914b-e91a-47d0-b0f9-4aa9d30a8584",
+    "status": "failed",
+    "request": {
+      "manualRequirement": "Login and verify dashboard",
+      "runMode": "single",
+      "outputMode": "both",
+      "healMaxAttempts": 2,
+      "idType": "workItemId",
+      "sourceType": "manual",
+      "browsers": [
+        "chromium"
+      ],
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "appUrl": "http://localhost:5173",
+      "frameworkName": "POM_Nov25",
+      "idValue": ""
+    },
+    "startedAt": "2026-04-21T12:50:49.558Z",
+    "updatedAt": "2026-04-21T12:51:22.242Z",
+    "finishedAt": "2026-04-21T12:51:22.240Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_aedb914b.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_aedb914b.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_aedb914b.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 4869,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_aedb914b.spec.ts: Unterminated string constant. (1:21)\n> 1 | import { test } from '../../utility/customFixtures.js\";\n|                      ^\n2 | import dotenv from \"dotenv\";\n3 | import { readFileSync } from \"fs\";\n4 | import { fileURLToPath } from \"url\";\nat generated\\AUTO_aedb914b.spec.ts:1\n> 1 | import { test } from '../../utility/customFixtures.js\";\n|                     ^\n2 | import dotenv from \"dotenv\";\n3 | import { readFileSync } from \"fs\";\n4 | import { fileURLToPath } from \"url\";\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 4537,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "locator-updates"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_aedb914b.spec.ts: Unterminated string constant. (1:21)\n> 1 | import { test } from '../../utility/customFixtures.js\";\n|                      ^\n2 | import dotenv from \"dotenv\";\n3 | import { readFileSync } from \"fs\";\n4 | import { fileURLToPath } from \"url\";\nat generated\\AUTO_aedb914b.spec.ts:1\n> 1 | import { test } from '../../utility/customFixtures.js\";\n|                     ^\n2 | import dotenv from \"dotenv\";\n3 | import { readFileSync } from \"fs\";\n4 | import { fileURLToPath } from \"url\";\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        }
+      ],
+      "summary": {
+        "total": 2,
+        "failed": 2,
+        "healedRuns": 0,
+        "browsers": {
+          "chromium": "failed"
+        },
+        "failedBrowsers": 1
+      }
+    },
+    "lifecycle": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_aedb914b.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_aedb914b.spec.ts",
+      "savedFiles": [],
+      "outputMode": "both",
+      "promoted": false,
+      "deletedGenerated": true
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\aedb914b-e91a-47d0-b0f9-4aa9d30a8584.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\aedb914b-e91a-47d0-b0f9-4aa9d30a8584.json"
+    }
+  },
+  {
+    "id": "02e8fce9-f4f8-4bc5-ae06-944922799437",
+    "status": "failed",
+    "request": {
+      "manualRequirement": "Login and verify dashboard",
+      "runMode": "single",
+      "outputMode": "both",
+      "healMaxAttempts": 2,
+      "idType": "workItemId",
+      "sourceType": "manual",
+      "browsers": [
+        "chromium"
+      ],
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "appUrl": "http://localhost:5173",
+      "frameworkName": "POM_Nov25",
+      "idValue": ""
+    },
+    "startedAt": "2026-04-21T12:51:45.273Z",
+    "updatedAt": "2026-04-21T12:52:18.868Z",
+    "finishedAt": "2026-04-21T12:52:18.867Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_02e8fce9.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_02e8fce9.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_02e8fce9.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 4681,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_02e8fce9.spec.ts: Unterminated string constant. (10:40)\n8 |\n9 | const __dirname = dirname(fileURLToPath(import.meta.url));\n> 10 | const credentialsPath = join(__dirname, '../../Data/login.json\");\n|                                         ^\n11 | const credentials = JSON.parse(readFileSync(credentialsPath, \"utf-8\"));\n12 |\n13 | test.only(`AUTO_02e8fce9: Login and verify dashboard`, async ({lop, wp, hp}) => {\nat generated\\AUTO_02e8fce9.spec.ts:10\n8 |\n9 | const __dirname = dirname(fileURLToPath(import.meta.url));\n> 10 | const credentialsPath = join(__dirname, '../../Data/login.json\");\n|                                        ^\n11 | const credentials = JSON.parse(readFileSync(credentialsPath, \"utf-8\"));\n12 |\n13 | test.only(`AUTO_02e8fce9: Login and verify dashboard`, async ({lop, wp, hp}) => {\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        },
+        {
+          "browser": "chromium",
+          "attempt": 2,
+          "status": "failed",
+          "duration": 4643,
+          "healing": {
+            "wasHealed": true,
+            "healedSuccessfully": false,
+            "strategy": "locator-updates"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_02e8fce9.spec.ts: Unterminated string constant. (10:40)\n8 |\n9 | const __dirname = dirname(fileURLToPath(import.meta.url));\n> 10 | const credentialsPath = join(__dirname, '../../Data/login.json\");\n|                                         ^\n11 | const credentials = JSON.parse(readFileSync(credentialsPath, \"utf-8\"));\n12 |\n13 | test.only(`AUTO_02e8fce9: Login and verify dashboard`, async ({lop, wp, hp}) => {\nat generated\\AUTO_02e8fce9.spec.ts:10\n8 |\n9 | const __dirname = dirname(fileURLToPath(import.meta.url));\n> 10 | const credentialsPath = join(__dirname, '../../Data/login.json\");\n|                                        ^\n11 | const credentials = JSON.parse(readFileSync(credentialsPath, \"utf-8\"));\n12 |\n13 | test.only(`AUTO_02e8fce9: Login and verify dashboard`, async ({lop, wp, hp}) => {\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        }
+      ],
+      "summary": {
+        "total": 2,
+        "failed": 2,
+        "healedRuns": 0,
+        "browsers": {
+          "chromium": "failed"
+        },
+        "failedBrowsers": 1
+      }
+    },
+    "lifecycle": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_02e8fce9.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_02e8fce9.spec.ts",
+      "savedFiles": [],
+      "outputMode": "both",
+      "promoted": false,
+      "deletedGenerated": true
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\02e8fce9-f4f8-4bc5-ae06-944922799437.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\02e8fce9-f4f8-4bc5-ae06-944922799437.json"
+    }
+  },
+  {
+    "id": "8d6526e8-bf65-4b38-af8b-a54a637a8a8d",
+    "status": "passed",
+    "request": {
+      "manualRequirement": "Login and verify dashboard",
+      "runMode": "single",
+      "outputMode": "both",
+      "healMaxAttempts": 2,
+      "idType": "workItemId",
+      "sourceType": "manual",
+      "browsers": [
+        "chromium"
+      ],
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "appUrl": "http://localhost:5173",
+      "frameworkName": "POM_Nov25",
+      "idValue": ""
+    },
+    "startedAt": "2026-04-21T12:52:33.151Z",
+    "updatedAt": "2026-04-21T12:53:21.207Z",
+    "finishedAt": "2026-04-21T12:53:21.205Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_8d6526e8.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_8d6526e8.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_8d6526e8.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "passed",
+          "duration": 27511,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: ⚙️  override existing env vars with { override: true }\n(node:19664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:19664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: 📡 add observability to secrets: https://dotenvx.com/ops\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nok 1 [chromium] › tests\\generated\\AUTO_8d6526e8.spec.ts:13:6 › AUTO_8d6526e8: Login and verify dashboard (19.8s)"
+          }
+        }
+      ],
+      "summary": {
+        "total": 1,
+        "failed": 0,
+        "healedRuns": 0,
+        "browsers": {
+          "chromium": "passed"
+        },
+        "failedBrowsers": 0
+      }
+    },
+    "lifecycle": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_8d6526e8.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_8d6526e8.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\login_and_verify_dashboard.spec.ts"
+      ],
+      "outputMode": "both",
+      "promoted": true,
+      "promotedTestFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\login_and_verify_dashboard.spec.ts",
+      "deletedGenerated": true
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\8d6526e8-bf65-4b38-af8b-a54a637a8a8d.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\8d6526e8-bf65-4b38-af8b-a54a637a8a8d.json"
+    }
+  },
+  {
+    "id": "a34bdd29-f9c5-467c-b016-4d158b35ff01",
+    "status": "failed",
+    "request": {
+      "manualRequirement": "Login and verify dashboard",
+      "runMode": "single",
+      "outputMode": "both",
+      "healMaxAttempts": 1,
+      "idType": "workItemId",
+      "sourceType": "manual",
+      "browsers": [
+        "chromium"
+      ],
+      "domainAllowlist": [
+        "localhost:5173"
+      ],
+      "appUrl": "http://localhost:5173",
+      "frameworkName": "POM_Nov25",
+      "idValue": ""
+    },
+    "startedAt": "2026-04-21T12:58:10.392Z",
+    "updatedAt": "2026-04-21T12:58:51.639Z",
+    "finishedAt": "2026-04-21T12:58:51.636Z",
+    "generated": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_a34bdd29.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_a34bdd29.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_a34bdd29.spec.ts"
+      ],
+      "outputMode": "both"
+    },
+    "execution": {
+      "runs": [
+        {
+          "browser": "chromium",
+          "attempt": 1,
+          "status": "failed",
+          "duration": 20445,
+          "healing": {
+            "wasHealed": false,
+            "healedSuccessfully": false,
+            "strategy": "none"
+          },
+          "failureHints": {
+            "selector": null,
+            "action": null,
+            "timeoutMs": null,
+            "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild\n(node:45560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:45560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_a34bdd29.spec.ts:13:6 › AUTO_a34bdd29: Login and verify dashboard (12.6s)\n1) [chromium] › tests\\AUTO_a34bdd29.spec.ts:13:6 › AUTO_a34bdd29: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_a34bdd29.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_a34bdd29-AUTO-a34bdd29-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_a34bdd29-AUTO-a34bdd29-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_a34bdd29.spec.ts:13:6 › AUTO_a34bdd29: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+          }
+        }
+      ],
+      "summary": {
+        "total": 1,
+        "failed": 1,
+        "healedRuns": 0,
+        "browsers": {
+          "chromium": "failed"
+        },
+        "failedBrowsers": 1
+      }
+    },
+    "lifecycle": {
+      "framework": "POM_Nov25",
+      "testFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_a34bdd29.spec.ts",
+      "generatedDir": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated",
+      "filename": "AUTO_a34bdd29.spec.ts",
+      "savedFiles": [
+        "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_a34bdd29.spec.ts"
+      ],
+      "outputMode": "both",
+      "promoted": false,
+      "movedToGenerated": true,
+      "generatedUnwantedFile": "G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_a34bdd29.spec.ts"
+    },
+    "crawlArtifacts": {
+      "crawlFile": "G:\\Professional(G)\\AiAgent\\backend\\data\\crawlArtifacts\\a34bdd29-f9c5-467c-b016-4d158b35ff01.json",
+      "pagesCaptured": 11
+    },
+    "executionArtifacts": {
+      "filePath": "G:\\Professional(G)\\AiAgent\\backend\\data\\executionArtifacts\\a34bdd29-f9c5-467c-b016-4d158b35ff01.json"
+    }
+  }
+]

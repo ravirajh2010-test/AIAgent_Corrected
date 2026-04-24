@@ -1,0 +1,56 @@
+{
+  "orchestrationId": "a93a30e3-5253-474d-9d7b-8f4a8f69cf3f",
+  "execution": {
+    "runs": [
+      {
+        "browser": "chromium",
+        "attempt": 1,
+        "status": "failed",
+        "duration": 4859,
+        "healing": {
+          "wasHealed": false,
+          "healedSuccessfully": false,
+          "strategy": "none"
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 2,
+        "status": "failed",
+        "duration": 4565,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "locator-updates"
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 3,
+        "status": "failed",
+        "duration": 4529,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "wait-sync-adjustments"
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 4,
+        "status": "failed",
+        "duration": 4647,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "minor-flow-branching"
+        }
+      }
+    ],
+    "summary": {
+      "total": 4,
+      "failed": 4,
+      "healedRuns": 0
+    }
+  }
+}

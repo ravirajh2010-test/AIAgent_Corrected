@@ -1,0 +1,46 @@
+{
+  "orchestrationId": "dc63f2b8-afab-4233-8ce1-604744287679",
+  "execution": {
+    "runs": [
+      {
+        "browser": "chromium",
+        "attempt": 1,
+        "status": "failed",
+        "duration": 19335,
+        "healing": {
+          "wasHealed": false,
+          "healedSuccessfully": false,
+          "strategy": "none"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`\n(node:67624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:67624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard (12.1s)\n1) [chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_dc63f2b8.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_dc63f2b8-AUTO-dc63f2b8-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_dc63f2b8-AUTO-dc63f2b8-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 2,
+        "status": "passed",
+        "duration": 19587,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": true,
+          "strategy": "locator-updates"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: ⚙️  suppress all logs with { quiet: true }\n(node:67668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:67668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nok 1 [chromium] › tests\\AUTO_dc63f2b8.spec.ts:13:6 › AUTO_dc63f2b8: Login and verify dashboard (11.9s)"
+        }
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "failed": 1,
+      "healedRuns": 1
+    }
+  }
+}

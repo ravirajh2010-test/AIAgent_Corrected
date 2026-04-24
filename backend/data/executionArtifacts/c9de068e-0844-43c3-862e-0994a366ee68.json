@@ -1,0 +1,80 @@
+{
+  "orchestrationId": "c9de068e-0844-43c3-862e-0994a366ee68",
+  "execution": {
+    "runs": [
+      {
+        "browser": "chromium",
+        "attempt": 1,
+        "status": "failed",
+        "duration": 4581,
+        "healing": {
+          "wasHealed": false,
+          "healedSuccessfully": false,
+          "strategy": "none"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 2,
+        "status": "failed",
+        "duration": 4660,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "locator-updates"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 3,
+        "status": "failed",
+        "duration": 4514,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "wait-sync-adjustments"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 4,
+        "status": "failed",
+        "duration": 4402,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "minor-flow-branching"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nSyntaxError: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_c9de068e.spec.ts: Missing semicolon. (3:485)\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"import { test } from \\\"../utility/customFixtures.js\\\";\\nimport dotenv from \\\"dotenv\\\";\\nimport { readFileSync } from \\\"fs\\\";\\nimport { fileURLToPath } from \\\"url\\\";\\nimport { dirname, join } from \\\"path\\\";\\n\\ndotenv.config({path:\\\"Data/prod.env\\\"});\\n\\nconst __dirname = dirname(fileURLToPath(import.meta.url));\\nconst credentialsPath = join(__dirname, \\\"../Data/login.json\\\");\\nconst credentials = JSON.parse(readFileSync(credentialsPath, \\\"utf-8\\\"));\\n\\ntest.only(`AUTO_c9de068e: Login and verify dashboard`, async ({lop, wp, hp}) => {\\n  await lop.loadurl(process.env.BaseUrl as string);\\n  await lop.enterCredentials(credentials[0]!.Username, credentials[0]!.Password);\\n  await lop.clickLogin();\\n  await wp.clickCRM();\\n  // Assuming there's a method in HomePage to verify correct dashboard elements are present\\n  await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\\n});\",\n|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ^\n4 |   \"filename\": \"AUTO_c9de068e.spec.ts\",\n5 |   \"description\": \"This test verifies that a user can log in and verify that the dashboard is correctly displayed after navigating through the CRM link.\",\n6 |   \"usedFixtures\": [\"lop\", \"wp\", \"hp\"],\nat AUTO_c9de068e.spec.ts:3\n1 | ```json\n2 | {\n> 3 |   \"testContent\": \"i"
+        }
+      }
+    ],
+    "summary": {
+      "total": 4,
+      "failed": 4,
+      "healedRuns": 0
+    }
+  }
+}

@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  /* Smoother focus rings */
+  :focus-visible {
+    @apply outline-none ring-2 ring-offset-2 ring-offset-white rounded;
+    --tw-ring-color: rgb(99 102 241 / 0.6);
+  }
+  /* Subtle selection colour */
+  ::selection {
+    background: rgb(199 210 254 / 0.7);
+    color: rgb(49 46 129);
+  }
+  /* Monospace feel for code/hashes */
+  code, pre, kbd {
+    @apply font-mono;
+  }
+}
+
+/* ---------- Scrollbars ---------- */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.6) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184 / 0.5);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(100 116 139 / 0.7);
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Frosted/glass surface */
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+  }
+
+  /* Animated gradient border (used on hero / CTA cards) */
+  .gradient-border {
+    position: relative;
+    background: white;
+    border-radius: 0.85rem;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Shimmer loading state */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(226, 232, 240, 0) 0%,
+      rgba(226, 232, 240, 0.8) 50%,
+      rgba(226, 232, 240, 0) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn text-white bg-brand-600 hover:bg-brand-700 shadow-sm hover:shadow
+           focus-visible:ring-brand-500;
+  }
+  .btn-secondary {
+    @apply btn text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300
+           focus-visible:ring-slate-400;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 focus-visible:ring-slate-400;
+  }
+  .btn-danger {
+    @apply btn text-red-600 border border-red-200 bg-white hover:bg-red-50 focus-visible:ring-red-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 transition-shadow;
+    box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.04);
+  }
+  .card-hover {
+    @apply hover:border-slate-300;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .card-hover:hover {
+    box-shadow: 0 10px 25px -5px rgb(15 23 42 / 0.10), 0 8px 10px -6px rgb(15 23 42 / 0.06);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border;
+  }
+  .chip-success { @apply chip bg-emerald-50 text-emerald-700 border-emerald-200; }
+  .chip-warn    { @apply chip bg-amber-50 text-amber-700 border-amber-200; }
+  .chip-danger  { @apply chip bg-red-50 text-red-700 border-red-200; }
+  .chip-info    { @apply chip bg-sky-50 text-sky-700 border-sky-200; }
+  .chip-neutral { @apply chip bg-slate-100 text-slate-600 border-slate-200; }
+  .chip-brand   { @apply chip bg-brand-50 text-brand-700 border-brand-200; }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+
+  .field-label {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+  .field-input {
+    @apply w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm
+           placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-400
+           transition;
+  }
+}

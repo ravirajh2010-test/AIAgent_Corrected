@@ -1,0 +1,33 @@
+{
+  "orchestrationId": "8d6526e8-bf65-4b38-af8b-a54a637a8a8d",
+  "execution": {
+    "runs": [
+      {
+        "browser": "chromium",
+        "attempt": 1,
+        "status": "passed",
+        "duration": 27511,
+        "healing": {
+          "wasHealed": false,
+          "healedSuccessfully": false,
+          "strategy": "none"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: ⚙️  override existing env vars with { override: true }\n(node:19664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:19664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: 📡 add observability to secrets: https://dotenvx.com/ops\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nok 1 [chromium] › tests\\generated\\AUTO_8d6526e8.spec.ts:13:6 › AUTO_8d6526e8: Login and verify dashboard (19.8s)"
+        }
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "failed": 0,
+      "healedRuns": 0,
+      "browsers": {
+        "chromium": "passed"
+      },
+      "failedBrowsers": 0
+    }
+  }
+}

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "b924678c-31ba-4680-a1a2-92bcbb62a086",
+    "title": "Validate Login functionality of roomipilot.com with username...",
+    "text": "Validate Login functionality of roomipilot.com with username: admin@pgstay.com and password :admin123, try negative test cases also",
+    "plan": null,
+    "createdAt": "2026-04-18T20:07:52.355Z",
+    "scripts": []
+  },
+  {
+    "id": "260f5858-046d-4604-9fa2-b15e4971cafe",
+    "title": "Validate Login functionality of roomipilot.com with username...",
+    "text": "Validate Login functionality of roomipilot.com with username: admin@pgstay.com and password :admin123, try negative test cases also",
+    "plan": "### Automation Test Plan for Login Functionality\n\n#### 1. Test Scenarios (BDD Format)\n\n**Feature: Login Functionality of roomipilot.com**\n\n- **Scenario: Successful Login with Valid Credentials**\n  - Given the user is on the login page of roomipilot.com\n  - When the user enters the username \"admin@pgstay.com\"\n  - And the user enters the password \"admin123\"\n  - And the user clicks on the login button\n  - Then the user should be redirected to the dashboard\n\n- **Scenario: Unsuccessful Login with Invalid Password**\n  - Given the user is on the login page of roomipilot.com\n  - When the user enters the username \"admin@pgstay.com\"\n  - And the user enters an incorrect password\n  - And the user clicks on the login button\n  - Then an error message \"Invalid username or password\" should be displayed\n\n- **Scenario: Unsuccessful Login with Invalid Username**\n  - Given the user is on the login page of roomipilot.com\n  - When the user enters an incorrect username\n  - And the user enters the password \"admin123\"\n  - And the user clicks on the login button\n  - Then an error message \"Invalid username or password\" should be displayed\n\n- **Scenario: Unsuccessful Login with Empty Credentials**\n  - Given the user is on the login page of roomipilot.com\n  - When the user leaves the username field empty\n  - And the user leaves the password field empty\n  - And the user clicks on the login button\n  - Then an error message \"Please enter your username and password\" should be displayed\n\n#### 2. Locator Patterns Needed\n\n- **Username Input Field:** `By.id(\"username\")` or `By.name(\"username\")`\n- **Password Input Field:** `By.id(\"password\")` or `By.name(\"password\")`\n- **Login Button:** `By.id(\"loginButton\")` or `By.cssSelector(\"button[type='submit']\")`\n- **Error Message Container:** `By.id(\"errorMessage\")` or `By.cssSelector(\".error-message\")`\n\n#### 3. Test Execution Order\n\n1. **Launch Browser and Navigate to Login Page**\n   - Initialize the WebDriver\n   - Navigate to `https://www.roomipilot.com/login`\n   \n2. **Execute Test Scenarios**\n   - Execute \"Successful Login with Valid Credentials\"\n   - Execute \"Unsuccessful Login with Invalid Password\"\n   - Execute \"Unsuccessful Login with Invalid Username\"\n   - Execute \"Unsuccessful Login with Empty Credentials\"\n   \n3. **Close Browser**\n   - Quit the WebDriver\n\n#### 4. Data Requirements\n\n- **Valid Credentials:**\n  - Username: `admin@pgstay.com`\n  - Password: `admin123`\n\n- **Invalid Credentials:**\n  - Invalid Username: `invalid@pgstay.com`\n  - Invalid Password: `wrongpassword`\n\n- **Empty Fields:**\n  - Username: `\"\"`\n  - Password: `\"\"`\n\n#### 5. Risk Assessment\n\n- **High Risk:**\n  - Incorrect implementation of locator strategies could lead to test failures.\n  - Changes to the login page structure could affect test stability.\n\n- **Medium Risk:**\n  - Potential for false positives if error messages are not correctly identified.\n\n- **Low Risk:**\n  - Browser compatibility issues if not using a cross-browser testing approach.\n\n**Mitigation Strategies:**\n- Use robust locator strategies with fallback options.\n- Regularly update test scripts to adapt to UI changes.\n- Implement cross-browser testing to ensure compatibility.\n- Validate error messages against expected values to prevent false positives. \n\nThis test plan provides a comprehensive approach to validate the login functionality of roomipilot.com, ensuring a balance between test coverage and maintainability.",
+    "createdAt": "2026-04-19T06:26:49.580Z",
+    "scripts": [
+      "bec62799-35a4-4db1-9407-cd07460dfdac",
+      "c7f53624-e81b-44a4-900b-d3ff207c6071",
+      "156d1d1c-fa8b-4112-9618-f49aee9a7494"
+    ]
+  },
+  {
+    "id": "b42be14b-bd30-4d76-8cd6-ba5e87fbe0b7",
+    "title": "Validate Login functionality of roomipilot.com with username...",
+    "text": "Validate Login functionality of roomipilot.com with username: admin@pgstay.com and password :admin123, try negative test cases also",
+    "plan": "### Automation Test Plan for Login Functionality of RoomiPilot.com\n\n#### 1. Test Scenarios (BDD Format)\n\n```gherkin\nFeature: Login Functionality of roomipilot.com\n\n  Scenario: Successful login with valid credentials\n    Given I am on the login page of roomipilot.com\n    When I enter the username \"admin@pgstay.com\"\n    And I enter the password \"admin123\"\n    And I click on the login button\n    Then I should be redirected to the dashboard\n    And I should see a welcome message\n\n  Scenario: Unsuccessful login with invalid password\n    Given I am on the login page of roomipilot.com\n    When I enter the username \"admin@pgstay.com\"\n    And I enter an incorrect password \"wrongPassword\"\n    And I click on the login button\n    Then I should see an error message indicating invalid credentials\n\n  Scenario: Unsuccessful login with invalid username\n    Given I am on the login page of roomipilot.com\n    When I enter an invalid username \"invalid@pgstay.com\"\n    And I enter the password \"admin123\"\n    And I click on the login button\n    Then I should see an error message indicating invalid credentials\n\n  Scenario: Unsuccessful login with empty credentials\n    Given I am on the login page of roomipilot.com\n    When I leave the username field empty\n    And I leave the password field empty\n    And I click on the login button\n    Then I should see an error message indicating that fields cannot be empty\n\n  Scenario: Unsuccessful login with empty username\n    Given I am on the login page of roomipilot.com\n    When I leave the username field empty\n    And I enter the password \"admin123\"\n    And I click on the login button\n    Then I should see an error message indicating that username is required\n\n  Scenario: Unsuccessful login with empty password\n    Given I am on the login page of roomipilot.com\n    When I enter the username \"admin@pgstay.com\"\n    And I leave the password field empty\n    And I click on the login button\n    Then I should see an error message indicating that password is required\n```\n\n#### 2. Locator Patterns Needed\n\n- **Username Field**: `By.id(\"username\")` or `By.name(\"username\")`\n- **Password Field**: `By.id(\"password\")` or `By.name(\"password\")`\n- **Login Button**: `By.id(\"loginButton\")` or `By.cssSelector(\"button[type='submit']\")`\n- **Error Message**: `By.className(\"error-message\")` or `By.cssSelector(\".error-message\")`\n- **Dashboard Welcome Message**: `By.className(\"welcome-message\")` or `By.cssSelector(\".welcome-message\")`\n\n*Note: Exact locators should be determined based on the application's HTML structure.*\n\n#### 3. Test Execution Order\n\n1. **Setup**: Initialize WebDriver, open the browser, and navigate to the login page.\n2. **Scenario Execution**:\n   - Execute the \"Successful login with valid credentials\" scenario.\n   - Execute the negative test cases in parallel or sequentially:\n     - Invalid password\n     - Invalid username\n     - Empty credentials\n     - Empty username\n     - Empty password\n3. **Teardown**: Close the browser session after all tests have been executed.\n\n#### 4. Data Requirements\n\n- **Valid credentials**:\n  - Username: `admin@pgstay.com`\n  - Password: `admin123`\n\n- **Invalid test data**:\n  - Incorrect password: `wrongPassword`\n  - Invalid username: `invalid@pgstay.com`\n  - Empty fields: `\"\"`\n\n*Note: Additional invalid data can be generated to test robustness.*\n\n#### 5. Risk Assessment\n\n- **Potential Risks**:\n  - **Incorrect Locator Usage**: Changes in the application's DOM could lead to locator failures.\n  - **Environment Instability**: Network issues may cause intermittent failures.\n  - **Test Data Management**: Hardcoded test data might become outdated if credentials change.\n  - **Concurrency Issues**: Running tests in parallel without proper session management might affect test outcomes.\n\n- **Mitigation Strategies**:\n  - Use dynamic locators where possible (like XPath with attributes).\n  - Implement retries for flaky tests and network-related issues.\n  - Maintain test data in a parameterized format or configuration file.\n  - Ensure isolated sessions for parallel test execution.\n\nThis test plan outlines a robust approach to automating login functionality testing, ensuring both positive and negative scenarios are covered comprehensively.",
+    "createdAt": "2026-04-19T07:05:01.835Z",
+    "scripts": []
+  },
+  {
+    "id": "04789723-51cd-42b0-8201-35e28a39d848",
+    "title": "Validate Login functionality of roomipilot.com with username...",
+    "text": "Validate Login functionality of roomipilot.com with username: admin@pgstay.com and password :admin123, try negative test cases also",
+    "plan": "### Automation Test Plan for Login Functionality of RoomiPilot.com\n\n#### 1. Test Scenarios (BDD Format)\n\n```gherkin\nFeature: Login Functionality of roomipilot.com\n\n  Scenario: Successful login with valid credentials\n    Given I am on the login page of roomipilot.com\n    When I enter the username \"admin@pgstay.com\"\n    And I enter the password \"admin123\"\n    And I click on the login button\n    Then I should be redirected to the dashboard\n    And I should see a welcome message\n\n  Scenario: Unsuccessful login with invalid password\n    Given I am on the login page of roomipilot.com\n    When I enter the username \"admin@pgstay.com\"\n    And I enter an incorrect password \"wrongPassword\"\n    And I click on the login button\n    Then I should see an error message indicating invalid credentials\n\n  Scenario: Unsuccessful login with invalid username\n    Given I am on the login page of roomipilot.com\n    When I enter an invalid username \"invalid@pgstay.com\"\n    And I enter the password \"admin123\"\n    And I click on the login button\n    Then I should see an error message indicating invalid credentials\n\n  Scenario: Unsuccessful login with empty credentials\n    Given I am on the login page of roomipilot.com\n    When I leave the username field empty\n    And I leave the password field empty\n    And I click on the login button\n    Then I should see an error message indicating that fields cannot be empty\n\n  Scenario: Unsuccessful login with empty username\n    Given I am on the login page of roomipilot.com\n    When I leave the username field empty\n    And I enter the password \"admin123\"\n    And I click on the login button\n    Then I should see an error message indicating that username is required\n\n  Scenario: Unsuccessful login with empty password\n    Given I am on the login page of roomipilot.com\n    When I enter the username \"admin@pgstay.com\"\n    And I leave the password field empty\n    And I click on the login button\n    Then I should see an error message indicating that password is required\n```\n\n#### 2. Locator Patterns Needed\n\n- **Username Field**: `By.id(\"username\")` or `By.name(\"username\")`\n- **Password Field**: `By.id(\"password\")` or `By.name(\"password\")`\n- **Login Button**: `By.id(\"loginButton\")` or `By.cssSelector(\"button[type='submit']\")`\n- **Error Message**: `By.className(\"error-message\")` or `By.cssSelector(\".error-message\")`\n- **Dashboard Welcome Message**: `By.className(\"welcome-message\")` or `By.cssSelector(\".welcome-message\")`\n\n*Note: Exact locators should be determined based on the application's HTML structure.*\n\n#### 3. Test Execution Order\n\n1. **Setup**: Initialize WebDriver, open the browser, and navigate to the login page.\n2. **Scenario Execution**:\n   - Execute the \"Successful login with valid credentials\" scenario.\n   - Execute the negative test cases in parallel or sequentially:\n     - Invalid password\n     - Invalid username\n     - Empty credentials\n     - Empty username\n     - Empty password\n3. **Teardown**: Close the browser session after all tests have been executed.\n\n#### 4. Data Requirements\n\n- **Valid credentials**:\n  - Username: `admin@pgstay.com`\n  - Password: `admin123`\n\n- **Invalid test data**:\n  - Incorrect password: `wrongPassword`\n  - Invalid username: `invalid@pgstay.com`\n  - Empty fields: `\"\"`\n\n*Note: Additional invalid data can be generated to test robustness.*\n\n#### 5. Risk Assessment\n\n- **Potential Risks**:\n  - **Incorrect Locator Usage**: Changes in the application's DOM could lead to locator failures.\n  - **Environment Instability**: Network issues may cause intermittent failures.\n  - **Test Data Management**: Hardcoded test data might become outdated if credentials change.\n  - **Concurrency Issues**: Running tests in parallel without proper session management might affect test outcomes.\n\n- **Mitigation Strategies**:\n  - Use dynamic locators where possible (like XPath with attributes).\n  - Implement retries for flaky tests and network-related issues.\n  - Maintain test data in a parameterized format or configuration file.\n  - Ensure isolated sessions for parallel test execution.\n\nThis test plan outlines a robust approach to automating login functionality testing, ensuring both positive and negative scenarios are covered comprehensively.",
+    "pages": null,
+    "createdAt": "2026-04-19T07:42:18.011Z",
+    "scripts": []
+  },
+  {
+    "id": "dd01a2c9-2b6e-4177-93f6-8feb92a944b0",
+    "title": "Validate Login functionality of roomipilot.com with username...",
+    "text": "Validate Login functionality of roomipilot.com with username: admin@pgstay.com and password :admin123, try negative test cases also",
+    "plan": "### Automation Test Plan for Login Functionality of roomipilot.com\n\n#### 1. Test Scenarios (BDD Format)\n\n**Scenario 1: Successful Login with Valid Credentials**\n- **Given** the user is on the login page of roomipilot.com\n- **When** the user enters the username \"admin@pgstay.com\" and password \"admin123\"\n- **And** clicks on the Login button\n- **Then** the user should be successfully logged into the application\n- **And** redirected to the dashboard page\n\n**Scenario 2: Unsuccessful Login with Invalid Password**\n- **Given** the user is on the login page of roomipilot.com\n- **When** the user enters the username \"admin@pgstay.com\" and incorrect password \"wrongpassword\"\n- **And** clicks on the Login button\n- **Then** an error message \"Invalid username or password\" should be displayed\n\n**Scenario 3: Unsuccessful Login with Invalid Username**\n- **Given** the user is on the login page of roomipilot.com\n- **When** the user enters an incorrect username \"wrong@pgstay.com\" and password \"admin123\"\n- **And** clicks on the Login button\n- **Then** an error message \"Invalid username or password\" should be displayed\n\n**Scenario 4: Unsuccessful Login with Empty Credentials**\n- **Given** the user is on the login page of roomipilot.com\n- **When** the user leaves both username and password fields empty\n- **And** clicks on the Login button\n- **Then** an error message \"Please enter your username and password\" should be displayed\n\n#### 2. Locator Patterns Needed\n\n- **Username Field**: `//input[@id='username']` or `#username`\n- **Password Field**: `//input[@id='password']` or `#password`\n- **Login Button**: `//button[@type='submit']` or `#loginButton`\n- **Error Message**: `//div[@class='error-message']` or `.error-message`\n\n#### 3. Test Execution Order\n\n1. Verify that the login page loads successfully.\n2. Execute Scenario 1 to verify successful login with valid credentials.\n3. Execute Scenario 2 to verify unsuccessful login with an invalid password.\n4. Execute Scenario 3 to verify unsuccessful login with an invalid username.\n5. Execute Scenario 4 to verify unsuccessful login with empty credentials.\n\n#### 4. Data Requirements\n\n- **Valid Credentials**: Username: \"admin@pgstay.com\", Password: \"admin123\"\n- **Invalid Credentials for Negative Testing**:\n  - Invalid Password: \"wrongpassword\"\n  - Invalid Username: \"wrong@pgstay.com\"\n  - Empty Credentials: Both username and password fields left blank\n\n#### 5. Risk Assessment\n\n- **Risk 1**: Potential changes in the UI elements or identifiers, which could break the test scripts.\n  - **Mitigation**: Use robust locators and maintain an up-to-date object repository.\n  \n- **Risk 2**: Network issues might affect test execution, especially response time for login.\n  - **Mitigation**: Implement retry logic or increase timeout settings in the automation framework.\n  \n- **Risk 3**: Test data dependency (e.g., the need for the correct username and password).\n  - **Mitigation**: Secure and manage test data separately, ensuring it is consistently available.\n  \n- **Risk 4**: Browser compatibility issues that might affect login functionality.\n  - **Mitigation**: Run tests on multiple browsers and maintain cross-browser testing scripts.\n\nThis plan provides a structured approach for testing the login functionality on roomipilot.com, ensuring both positive and negative scenarios are covered, and prepares for potential risks in the testing process.",
+    "pages": {
+      "pages": [
+        {
+          "name": "LoginPage",
+          "title": "Login Page",
+          "description": "User enters credentials to authenticate",
+          "url": "/login",
+          "keyElements": [
+            "Username input",
+            "Password input",
+            "Login button"
+          ],
+          "actions": [
+            "Enter username",
+            "Enter password",
+            "Click login"
+          ]
+        },
+        {
+          "name": "DashboardPage",
+          "title": "Dashboard Page",
+          "description": "User is redirected to the dashboard upon successful login",
+          "url": "/dashboard",
+          "keyElements": [
+            "User profile",
+            "Logout button",
+            "Main navigation"
+          ],
+          "actions": [
+            "View dashboard"
+          ]
+        }
+      ],
+      "flow": [
+        "LoginPage -> DashboardPage"
+      ],
+      "totalPages": 2
+    },
+    "createdAt": "2026-04-19T07:42:38.377Z",
+    "scripts": []
+  },
+  {
+    "id": "bfc7c42b-91bd-4de8-a87a-af4c40e30cc5",
+    "title": "Validate Login functionality of roomipilot.com with username...",
+    "text": "Validate Login functionality of roomipilot.com with username: admin@pgstay.com and password :admin123, try negative test cases also",
+    "plan": "### Detailed Automation Test Plan\n\n#### 1. Test Scenarios (BDD Format)\n\n**Feature:** Validate Login Functionality of roomipilot.com\n\n**Background:**  \nGiven I am on the login page of roomipilot.com\n\n**Scenario 1:** Successful Login  \nGiven I enter the username \"admin@pgstay.com\"  \nAnd I enter the password \"admin123\"  \nWhen I click on the login button  \nThen I should be redirected to the dashboard  \nAnd I should see a welcome message\n\n**Scenario 2:** Unsuccessful Login with Incorrect Password  \nGiven I enter the username \"admin@pgstay.com\"  \nAnd I enter the password \"wrongpassword\"  \nWhen I click on the login button  \nThen I should see an error message indicating invalid credentials\n\n**Scenario 3:** Unsuccessful Login with Incorrect Username  \nGiven I enter the username \"wrong@pgstay.com\"  \nAnd I enter the password \"admin123\"  \nWhen I click on the login button  \nThen I should see an error message indicating invalid credentials\n\n**Scenario 4:** Unsuccessful Login with Empty Fields  \nGiven I do not enter any username  \nAnd I do not enter any password  \nWhen I click on the login button  \nThen I should see an error message indicating fields cannot be empty\n\n**Scenario 5:** SQL Injection Attempt  \nGiven I enter the username \"admin@pgstay.com' OR '1'='1\"  \nAnd I enter the password \"admin123\"  \nWhen I click on the login button  \nThen I should see an error message indicating invalid credentials\n\n#### 2. Locator Patterns Needed\n\n1. **Username Field:** `//input[@id='username']` or `#username`\n2. **Password Field:** `//input[@id='password']` or `#password`\n3. **Login Button:** `//button[@id='login-button']` or `#login-button`\n4. **Error Message:** `//div[@class='error-message']` or `.error-message`\n5. **Welcome Message:** `//h1[contains(text(), 'Welcome')]` or `.welcome-message`\n\n#### 3. Test Execution Order\n\n1. **Scenario 1:** Successful Login\n2. **Scenario 2:** Unsuccessful Login with Incorrect Password\n3. **Scenario 3:** Unsuccessful Login with Incorrect Username\n4. **Scenario 4:** Unsuccessful Login with Empty Fields\n5. **Scenario 5:** SQL Injection Attempt\n\nThis order ensures that the positive flow is verified first, followed by various negative test cases to ensure robustness.\n\n#### 4. Data Requirements\n\n- **Valid Credentials:** \n  - Username: `admin@pgstay.com`\n  - Password: `admin123`\n- **Invalid Credentials:**\n  - Username: `wrong@pgstay.com`, `admin@pgstay.com' OR '1'='1`\n  - Password: `wrongpassword`, `admin123`\n- **Empty Data:** \n  - Username: `\"\"`\n  - Password: `\"\"`\n\n#### 5. Risk Assessment\n\n- **Security Risks:** \n  - Ensure that the login functionality is not vulnerable to SQL Injection or other types of attacks.\n  - Validate that error messages do not reveal sensitive information.\n  \n- **Usability Risks:** \n  - Ensure that error messages are clear and instructive for users.\n  - Verify that the login page is responsive and works across different devices and browsers.\n\n- **Data Integrity Risks:** \n  - Ensure that no unintended data is exposed or modified during the login process.\n\n- **Performance Risks:** \n  - Ensure that the login functionality responds promptly and does not lead to excessive load times.\n\nBy addressing these scenarios and risks, we can ensure a robust and reliable login functionality for roomipilot.com.",
+    "pages": {
+      "pages": [
+        {
+          "name": "LoginPage",
+          "title": "Login Page",
+          "description": "User enters credentials to authenticate",
+          "url": "/login",
+          "keyElements": [
+            "Username input",
+            "Password input",
+            "Login button"
+          ],
+          "actions": [
+            "Enter username",
+            "Enter password",
+            "Click login"
+          ]
+        },
+        {
+          "name": "DashboardPage",
+          "title": "Dashboard Page",
+          "description": "User is redirected here upon successful login",
+          "url": "/dashboard",
+          "keyElements": [
+            "Welcome message",
+            "Logout button",
+            "User profile link"
+          ],
+          "actions": [
+            "Verify welcome message",
+            "Navigate to user profile",
+            "Logout if needed"
+          ]
+        }
+      ],
+      "flow": [
+        "LoginPage -> DashboardPage"
+      ],
+      "totalPages": 2
+    },
+    "createdAt": "2026-04-21T13:08:11.120Z",
+    "scripts": []
+  }
+]

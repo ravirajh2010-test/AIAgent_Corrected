@@ -1,0 +1,50 @@
+{
+  "orchestrationId": "f0f1d572-c61b-4189-8b65-1501c0679b33",
+  "execution": {
+    "runs": [
+      {
+        "browser": "chromium",
+        "attempt": 1,
+        "status": "failed",
+        "duration": 5037,
+        "healing": {
+          "wasHealed": false,
+          "healedSuccessfully": false,
+          "strategy": "none"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nError: Cannot find module 'G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\utility\\customFixtures.js' imported from G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_f0f1d572.spec.ts\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 2,
+        "status": "failed",
+        "duration": 4490,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "locator-updates"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\nError: Cannot find module 'G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\utility\\customFixtures.js' imported from G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\generated\\AUTO_f0f1d572.spec.ts\nError: No tests found.\nMake sure that arguments are regular expressions matching test files.\nYou may need to escape symbols like \"$\" or \"*\" and quote the arguments.\nCould not extract failing selector from output. Cannot self-heal."
+        }
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "failed": 2,
+      "healedRuns": 0,
+      "browsers": {
+        "chromium": "failed"
+      },
+      "failedBrowsers": 1
+    }
+  }
+}

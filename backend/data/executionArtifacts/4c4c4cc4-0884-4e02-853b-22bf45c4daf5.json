@@ -1,0 +1,80 @@
+{
+  "orchestrationId": "4c4c4cc4-0884-4e02-853b-22bf45c4daf5",
+  "execution": {
+    "runs": [
+      {
+        "browser": "chromium",
+        "attempt": 1,
+        "status": "failed",
+        "duration": 27789,
+        "healing": {
+          "wasHealed": false,
+          "healedSuccessfully": false,
+          "strategy": "none"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`\n(node:57536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:57536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard (20.0s)\n1) [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 2,
+        "status": "failed",
+        "duration": 19671,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "locator-updates"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }\n(node:64656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:64656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: 🔄 add secrets lifecycle management: https://dotenvx.com/ops\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard (12.3s)\n1) [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 3,
+        "status": "failed",
+        "duration": 19991,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "wait-sync-adjustments"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": null,
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com\n(node:68228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:68228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[dotenv@17.2.3] injecting env (0) from Data\\prod.env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }\nStarting CRM click process...\nAttempting to click CRM link using getByRole...\nCRM link clicked via getByRole\nx  1 [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard (12.3s)\n1) [chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ─────\nTypeError: hp.verifyDashboardElements is not a function\n17 |   await wp.clickCRM();\n18 |   // Assuming there's a method in HomePage to verify correct dashboard elements are present\n> 19 |   await hp.verifyDashboardElements(); // This method needs to be added to HomePage class\n|            ^\n20 | });\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:19:12\nattachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\ntest-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\test-failed-1.png\n────────────────────────────────────────────────────────────────────────────────────────────────\nError Context: test-results\\AUTO_4c4c4cc4-AUTO-4c4c4cc4-Login-and-verify-dashboard-chromium\\error-context.md\n1 failed\n[chromium] › tests\\AUTO_4c4c4cc4.spec.ts:13:6 › AUTO_4c4c4cc4: Login and verify dashboard ──────\nCould not extract failing selector from output. Cannot self-heal."
+        }
+      },
+      {
+        "browser": "chromium",
+        "attempt": 4,
+        "status": "failed",
+        "duration": 8376,
+        "healing": {
+          "wasHealed": true,
+          "healedSuccessfully": false,
+          "strategy": "minor-flow-branching"
+        },
+        "failureHints": {
+          "selector": null,
+          "action": "click",
+          "timeoutMs": null,
+          "raw": "Cleaned test-results/ from previous run\nWorking directory: G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\n[dotenv@17.2.3] injecting env (3) from Data\\prod.env -- tip: 🔑 add access controls to secrets: https://dotenvx.com/ops\nReferenceError: page is not defined\nat AUTO_4c4c4cc4.spec.ts:23\n21 |\n22 | // optional branch guard\n> 23 | await page.getByRole('button', { name: /accept|continue|ok/i }).first().click({ timeout: 2000 }).catch(() => {});\n| ^\n24 |\nat G:\\Professional(G)\\AiAgent\\backend\\frameworks\\POM_Nov25\\tests\\AUTO_4c4c4cc4.spec.ts:23:1\nHealing failed: Could not parse LLM response: I'm unable to suggest a new selector because the error indicates that the variable `page` is not defined in your test script, which is a different issue than a selector problem. You need to ensure tha\nReverted 1 file(s) to original state"
+        }
+      }
+    ],
+    "summary": {
+      "total": 4,
+      "failed": 4,
+      "healedRuns": 0
+    }
+  }
+}
