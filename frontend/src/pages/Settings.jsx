@@ -295,18 +295,29 @@ const Settings = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden opacity-60">
-        <div className="px-6 py-4 bg-gradient-to-r from-emerald-50 to-teal-50 border-b border-gray-200">
+      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div className="px-6 py-4 bg-gradient-to-r from-sky-50 to-indigo-50 border-b border-gray-200">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🤖</span>
+            <span className="text-2xl">☁️</span>
             <div>
-              <h2 className="font-semibold text-gray-800">OpenAI</h2>
-              <p className="text-xs text-gray-500">AI model configuration (configured via environment variables)</p>
+              <h2 className="font-semibold text-gray-800">Azure OpenAI</h2>
+              <p className="text-xs text-gray-500">LLM and embeddings are configured only via backend environment variables</p>
             </div>
           </div>
         </div>
-        <div className="p-6 text-sm text-gray-500">
-          OpenAI API key is managed via the <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">OPENAI_API_KEY</code> environment variable on the backend.
+        <div className="p-6 text-sm text-gray-600 space-y-2">
+          <p>
+            Set <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">AZURE_OPENAI_API_KEY</code>,{' '}
+            <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">AZURE_OPENAI_ENDPOINT</code>, and{' '}
+            <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">AZURE_OPENAI_CHAT_DEPLOYMENT</code> for chat and vision.
+          </p>
+          <p>
+            For crawl / RAG locator search, add{' '}
+            <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT</code>{' '}
+            (e.g. text-embedding-3-small). Optional:{' '}
+            <code className="bg-gray-100 px-1 py-0.5 rounded text-xs">AZURE_OPENAI_CHAT_DEPLOYMENTS</code>{' '}
+            as a comma-separated list if you want multiple chat deployments in the script generator.
+          </p>
         </div>
       </div>
     </div>

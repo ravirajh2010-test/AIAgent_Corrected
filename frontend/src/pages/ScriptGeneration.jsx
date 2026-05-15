@@ -74,7 +74,7 @@ const ScriptGeneration = () => {
       setAvailableModels(models);
       // Default to gpt-4-turbo (current default)
       if (!selectedModel && models.length > 0) {
-        setSelectedModel(models.find(m => m.id === 'gpt-4-turbo')?.id || models[0].id);
+        setSelectedModel(models[0].id);
       }
     } catch {
       // silently fail
@@ -109,6 +109,14 @@ const ScriptGeneration = () => {
   const handleGenerate = async () => {
     if (selected.length === 0) return;
 
+    if (selected.includes('playwright') && !String(selectedFramework || '').trim()) {
+      dispatch({
+        type: 'SET_ERROR',
+        payload: 'Select a framework so generated Playwright code uses your existing fixtures, page objects, and healing history.'
+      });
+      return;
+    }
+
     setGenerating(true);
     dispatch({ type: 'SET_ERROR', payload: null });
 
@@ -131,7 +139,8 @@ const ScriptGeneration = () => {
         testData,
         context,
         selectedModel || undefined,
-        { runMode, sourceType, idType, idValue, outputMode, domainAllowlist, browsers: browserSelection, appUrl }
+        { runMode, sourceType, idType, idValue, outputMode, domainAllowlist, browsers: browserSelection, appUrl },
+        selectedFramework || undefined
       );
       dispatch({ type: 'SET_GENERATED_SCRIPTS', payload: response.data.data.scripts });
     } catch (error) {

@@ -84,11 +84,17 @@ const ADOConnect = () => {
           <p className="text-gray-500 mt-1">Connect to ADO and browse User Stories, Issues, Tasks, Bugs, PBIs, and Features</p>
         </div>
         <button
+          type="button"
           onClick={handleConnect}
           disabled={connecting}
+          title={
+            state.adoConnected
+              ? 'Re-checks saved org/project/PAT against Azure DevOps and reloads work items. Use “Refresh” below if you only need to reload the list.'
+              : 'Validate settings and load work items from Azure DevOps.'
+          }
           className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 disabled:opacity-50 transition-colors"
         >
-          {connecting ? 'Connecting...' : state.adoConnected ? '✅ Reconnect' : '🔗 Connect to ADO'}
+          {connecting ? 'Verifying…' : state.adoConnected ? 'Test connection again' : 'Connect to ADO'}
         </button>
       </div>
 

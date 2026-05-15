@@ -52,7 +52,8 @@ HTTP Request
 |--------|-------|----------------|
 | **ADO Integration** | `services/ado/adoService.js` | Connect to Azure DevOps, fetch user stories, work item details, attachments |
 | **Document Parsing** | `services/document/*.js` | Parse PDF, DOCX, XLSX, TXT files into structured requirements |
-| **LLM Routing** | `services/llm/llmRouter.js` | Route requests to appropriate OpenAI models based on task type |
+| **LLM routing** | `services/llm/llmRouter.js`, `services/llm/llmProvider.js` | Azure OpenAI chat completions (text + vision); deployment selection |
+| **DOM RAG** | `services/rag/domRAG.js` | Azure OpenAI embeddings for crawl-based locator retrieval |
 | **Test Execution** | `services/execution/*.js` | Execute Playwright, Newman (API), and k6 (perf) test suites |
 | **Self-Healing** | `services/healing/selectorHealer.js` | Analyze failed selectors, suggest alternatives, apply fixes |
 | **Analysis** | `services/analysis/testAnalyzer.js` | Analyze test results, categorize errors, assess trends |
@@ -60,22 +61,20 @@ HTTP Request
 
 ---
 
-## LLM Routing Strategy
+## LLM & embeddings (Azure OpenAI)
 
-The system uses different OpenAI models based on task complexity:
+All generative and embedding traffic goes to **your Azure OpenAI resource** (Microsoft-hosted). The backend uses the official [`openai`](https://www.npmjs.com/package/openai) npm package with the `AzureOpenAI` client—there is no Hugging Face Inference API and no direct calls to `api.openai.com`.
 
-```
-Task Type           → Model              → Purpose
-─────────────────────────────────────────────────────
-Planning            → gpt-4o             → Test case planning, strategy
-Code Generation     → gpt-4-turbo (4.1)  → Script generation, code fixes
-Analysis            → gpt-4o-mini        → Result analysis, categorization
-```
+| Layer | File | Role |
+|-------|------|------|
+| Provider checks | `services/llm/llmProvider.js` | Validates `AZURE_OPENAI_*` env; lists chat deployments |
+| Chat / JSON / vision | `services/llm/llmRouter.js` | `chat.completions.create` for planning, scripts, crawl analysis, self-healing |
+| RAG vectors | `services/rag/domRAG.js` | `embeddings.create` for crawl index build and semantic query |
 
-**Key Features:**
-- Automatic retry with exponential backoff (3 attempts)
-- Structured JSON output parsing
-- Temperature tuning per task type (0.3 for code, 0.7 for planning)
+**Behaviour:**
+- Retries with exponential backoff (up to 3 attempts) on LLM calls
+- Heuristic fallbacks when Azure env is not configured (no cloud call)
+- Environment variables and setup steps: **`docs/AZURE_OPENAI.md`**
 
 ---
 
@@ -246,7 +245,8 @@ AiAgent/
 │       │   ├── document/          # PDF, DOCX, XLSX parsers
 │       │   ├── execution/         # Playwright, Newman, k6
 │       │   ├── healing/           # Self-heal logic
-│       │   ├── llm/               # OpenAI routing
+│       │   ├── llm/               # Azure OpenAI (llmRouter, llmProvider)
+│       │   ├── rag/               # DOM RAG (Azure embeddings)
 │       │   └── reporting/         # Report generation
 │       └── utils/
 │           └── validators.js      # Input validators
@@ -269,23 +269,35 @@ AiAgent/
 │       └── styles/
 │           └── globals.css        # Tailwind directives
 └── docs/
+    ├── AI_QA_Agent_Management_Overview.excalidraw
     ├── API_DESIGN.md
-    └── ARCHITECTURE.md
+    ├── ARCHITECTURE.md
+    └── AZURE_OPENAI.md
 ```
 
 ---
 
-## Environment Variables
+## Environment variables
+
+Azure OpenAI (required for AI features) is configured in `backend/.env`. Copy from `backend/.env.example`.
 
 ```env
-# Backend
 PORT=3001
-OPENAI_API_KEY=sk-...
 NODE_ENV=development
 
-# ADO (passed per-request, not stored)
-# ADO_ORG_URL, ADO_PROJECT, ADO_PAT
+# Azure OpenAI — chat / vision
+AZURE_OPENAI_API_KEY=...
+AZURE_OPENAI_ENDPOINT=https://<resource>.openai.azure.com
+AZURE_OPENAI_CHAT_DEPLOYMENT=<deployment-name>
+# Optional: comma-separated list for multiple deployments in the UI
+# AZURE_OPENAI_CHAT_DEPLOYMENTS=gpt-4o,gpt-35-turbo
+AZURE_OPENAI_API_VERSION=2024-10-21
+
+# Azure OpenAI — embeddings (DOM RAG / orchestration locator context)
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=text-embedding-3-small
 ```
+
+Full reference: **`docs/AZURE_OPENAI.md`**. ADO settings are documented separately (`ADO_*` in `.env.example`).
 
 ---
 

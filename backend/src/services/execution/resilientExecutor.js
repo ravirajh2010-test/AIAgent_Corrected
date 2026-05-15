@@ -486,11 +486,11 @@ class ResilientExecutor extends EventEmitter {
   }
 
   /**
-   * Use GPT-4o Vision to find the correct selector from DOM + screenshot
+   * Use Azure OpenAI to find the correct selector from DOM + screenshot
    * @private
    */
   async _healSelector(failureInfo, domSnapshot, screenshot, pageUrl) {
-    // Heuristic fallback when no OpenAI key
+    // Heuristic fallback when no LLM configured
     if (!this.llm._hasOpenAI()) {
       return this._heuristicHealSelector(failureInfo, domSnapshot);
     }
@@ -650,7 +650,7 @@ RESPOND IN THIS EXACT JSON:
       newSelector,
       strategy,
       confidence: Math.min(candidates[0].score / 10, 0.85),
-      reasoning: `Heuristic match on ${strategy} (no OpenAI). Matched element: ${best.text || best.ariaLabel || best.tag}`,
+      reasoning: `Heuristic match on ${strategy} (no LLM). Matched element: ${best.text || best.ariaLabel || best.tag}`,
       alternativeSelectors: alternatives
     };
   }

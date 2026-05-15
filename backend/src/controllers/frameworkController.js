@@ -17,7 +17,7 @@ const healingHistory_ = new HealingHistory();
 
 const MIN_CONFIDENCE = 0.6; // Minimum confidence threshold for auto-applying heals
 
-// Lazy-load LLMRouter to avoid crash if OpenAI not configured
+// Lazy-load LLMRouter (reads env on first use)
 let _llm = null;
 function getLLM() {
   if (!_llm) {
@@ -905,7 +905,7 @@ export default defineConfig({
     const llm = getLLM();
 
     if (!llm._hasOpenAI()) {
-      throw new Error('OPENAI_API_KEY not configured — AI self-healing unavailable.');
+      throw new Error('No LLM configured — AI self-healing unavailable. Set AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, and AZURE_OPENAI_CHAT_DEPLOYMENT.');
     }
 
     // Build the user prompt with all available context
@@ -931,15 +931,7 @@ ${this._getSourceContext(sourceCode, errorInfo.line, 5)}`;
 
     userContent += '\n\nSuggest a fixed selector.';
 
-    const client = llm._getClient();
-
-    // Build messages — use Vision model if screenshot available
-    const useVision = !!screenshotBase64;
-    const model = useVision ? (llm.models.planning || 'gpt-4o') : (llm.models.planning || 'gpt-4o');
-
-    const systemMsg = {
-      role: 'system',
-      content: `You are a Playwright test self-healing assistant. A test failed because a locator could not find an element on the page. Your job is to suggest the correct selector based on the REAL page HTML.
+    const systemPrompt = `You are a Playwright test self-healing assistant. A test failed because a locator could not find an element on the page. Your job is to suggest the correct selector based on the REAL page HTML.
 
 Rules:
 - Return ONLY a JSON object: {"newSelector": "...", "reason": "...", "confidence": 0.0}
@@ -952,39 +944,27 @@ ${domSnippet ? `- You have been given the REAL PAGE DOM HTML. This is the absolu
 - Match attributes exactly as they appear: type, value, class, id, name, etc.
 - NEVER guess or infer a tag name. ONLY use what the real DOM HTML shows.
 ` : `- CRITICAL: If ARIA tree data is provided, ARIA roles are NOT HTML tags. "button" role can be <input type="submit">, <button>, or any element with role="button". Do NOT assume HTML tag from ARIA role.
-`}${useVision ? '- Use the screenshot to visually confirm the target element\n' : ''}- Do NOT wrap in markdown code blocks`
-    };
-
-    let userMsg;
-    if (useVision) {
-      userMsg = {
-        role: 'user',
-        content: [
-          { type: 'text', text: userContent },
-          { type: 'image_url', image_url: { url: `data:image/png;base64,${screenshotBase64}`, detail: 'low' } }
-        ]
-      };
-    } else {
-      userMsg = { role: 'user', content: userContent };
-    }
-
-    const response = await client.chat.completions.create({
-      model,
-      messages: [systemMsg, userMsg],
-      temperature: 0.2,
-      max_tokens: 300
-    });
-
-    const content = response.choices?.[0]?.message?.content?.trim();
-    if (!content) throw new Error('Empty LLM response');
+`}- Do NOT wrap in markdown code blocks`;
 
     try {
-      return JSON.parse(content);
-    } catch {
-      // Try to extract JSON from the response
-      const jsonMatch = content.match(/\{[\s\S]*"newSelector"[\s\S]*\}/);
-      if (jsonMatch) return JSON.parse(jsonMatch[0]);
-      throw new Error(`Could not parse LLM response: ${content.substring(0, 200)}`);
+      const content = await llm.completeChat({
+        system: systemPrompt,
+        user: userContent,
+        maxTokens: 300,
+        temperature: 0.2
+      });
+      if (!content) throw new Error('Empty LLM response');
+
+      try {
+        return JSON.parse(content);
+      } catch {
+        // Try to extract JSON from the response
+        const jsonMatch = content.match(/\{[\s\S]*"newSelector"[\s\S]*\}/);
+        if (jsonMatch) return JSON.parse(jsonMatch[0]);
+        throw new Error(`Could not parse LLM response: ${content.substring(0, 200)}`);
+      }
+    } catch (error) {
+      throw new Error(`Self-healing LLM call failed: ${error.message}`);
     }
   }
 

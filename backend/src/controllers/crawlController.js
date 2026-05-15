@@ -5,6 +5,7 @@
 
 const PageCrawler = require('../services/execution/pageCrawler');
 const LLMRouter = require('../services/llm/llmRouter');
+const { isRagIndexingAvailable } = require('../services/llm/llmProvider');
 const DomRAG = require('../services/rag/domRAG');
 const fs = require('fs');
 const path = require('path');
@@ -457,7 +458,7 @@ class CrawlController {
       fs.writeFileSync(filepath, JSON.stringify(payload, null, 2), 'utf-8');
 
       let ragResult = null;
-      if (process.env.OPENAI_API_KEY) {
+      if (isRagIndexingAvailable()) {
         try {
           ragResult = await this.rag.buildIndex(filename);
         } catch (err) {

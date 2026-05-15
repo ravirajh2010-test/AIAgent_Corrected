@@ -3,11 +3,13 @@
  */
 
 const LLMRouter = require('../services/llm/llmRouter');
+const HealingHistory = require('../services/healing/healingHistory');
 const { v4: uuidv4 } = require('uuid');
 const fs = require('fs');
 const path = require('path');
 
 const FRAMEWORKS_DIR = path.join(__dirname, '../../frameworks');
+const healingHistory = new HealingHistory();
 
 class AutomationController {
   constructor() {
@@ -29,17 +31,24 @@ class AutomationController {
       }
     }
     if (fs.existsSync(testsDir)) {
-      for (const name of fs.readdirSync(testsDir).filter((f) => f.endsWith('.ts')).slice(0, 4)) {
+      const testFiles = fs
+        .readdirSync(testsDir)
+        .filter((f) => f.endsWith('.ts'))
+        .sort();
+      for (const name of testFiles.slice(0, 10)) {
         existingTests[name] = readIf(path.join(testsDir, name));
       }
     }
-    return {
+    const ctx = {
       locators: readIf(path.join(fwDir, 'pages', 'locators.ts')),
       fixtures: readIf(path.join(fwDir, 'utility', 'customFixtures.ts')),
       wrapper: readIf(path.join(fwDir, 'utility', 'playwrightWrapper.ts')),
       existingPages,
       existingTests
     };
+    const healingLessons = healingHistory.buildPromptContext(frameworkName);
+    if (healingLessons) ctx.healingLessons = healingLessons;
+    return ctx;
   }
 
   _stringifyRequirements(requirements, testData, context) {

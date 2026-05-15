@@ -1,39 +1,41 @@
 /**
  * LLM Router Service
- * Routes different tasks to appropriate OpenAI models
- * Planning → GPT-4o
- * Code Generation → GPT-4-turbo (4.1)
- * Analysis → GPT-4o-mini
- * Falls back to heuristic analysis when no API key is configured.
+ * Azure OpenAI only (chat, JSON, vision). Heuristic fallbacks when env is not configured.
  */
 
-const OpenAI = require('openai');
-
-// Available OpenAI models users can select from
-const AVAILABLE_MODELS = [
-  { id: 'gpt-4.1-nano', label: 'GPT-4.1 Nano', description: 'Fastest GPT-4.1 — lowest cost', category: 'nano', quality: 'Basic', costMultiplier: '0.01x', approxPerCall: '~$0.001' },
-  { id: 'gpt-4o-mini', label: 'GPT-4o Mini', description: 'Fast & cheap — good for simple tasks', category: 'mini', quality: 'Basic', costMultiplier: '0.02x', approxPerCall: '~$0.002' },
-  { id: 'gpt-4.1-mini', label: 'GPT-4.1 Mini', description: 'Smaller GPT-4.1 — faster & cheaper', category: 'mini', quality: 'Medium', costMultiplier: '0.04x', approxPerCall: '~$0.005' },
-  { id: 'o3-mini', label: 'o3-mini', description: 'Reasoning model — great for complex logic', category: 'reasoning', quality: 'High', costMultiplier: '0.1x', approxPerCall: '~$0.01' },
-  { id: 'gpt-4.1', label: 'GPT-4.1', description: 'Latest GPT-4.1 model', category: 'flagship', quality: 'High', costMultiplier: '0.2x', approxPerCall: '~$0.03' },
-  { id: 'gpt-4o', label: 'GPT-4o', description: 'Latest flagship — best for planning & analysis', category: 'flagship', quality: 'High', costMultiplier: '0.3x', approxPerCall: '~$0.03' },
-  { id: 'gpt-4-turbo', label: 'GPT-4 Turbo', description: 'Strong code generation', category: 'flagship', quality: 'High', costMultiplier: '1x', approxPerCall: '~$0.11' }
-];
+const { AzureOpenAI } = require('openai');
+const llmProvider = require('./llmProvider');
 
 class LLMRouter {
   constructor() {
-    this.client = null;
-
-    this.models = {
-      planning: process.env.GPT4O_MODEL || 'gpt-4o',
-      generation: process.env.GPT41_MODEL || 'gpt-4-turbo',
-      analysis: process.env.GPT4O_MINI_MODEL || 'gpt-4o-mini'
-    };
+    this._azureClient = null;
+    this.provider = llmProvider.resolveLlmProvider();
+    const deps = llmProvider.listAzureChatDeployments();
+    const primary = deps[0] || (process.env.AZURE_OPENAI_CHAT_DEPLOYMENT || '').trim();
+    this.models = { planning: primary, generation: primary, analysis: primary };
   }
 
-  /** Return available models list */
+  /** Which Azure chat deployment to call for a request (supports multi-deployment env). */
+  _resolveChatDeployment(model) {
+    const deps = llmProvider.listAzureChatDeployments();
+    if (!deps.length) return (process.env.AZURE_OPENAI_CHAT_DEPLOYMENT || '').trim();
+    if (model && deps.includes(model)) return model;
+    if (model === 'azure-openai' && deps[0]) return deps[0];
+    return deps[0];
+  }
+
+  /** Return Azure chat deployments for the script-generation model picker. */
   static getAvailableModels() {
-    return AVAILABLE_MODELS;
+    if (!llmProvider.isAzureOpenAIConfigured()) return [];
+    return llmProvider.listAzureChatDeployments().map((dep) => ({
+      id: dep,
+      label: `Azure OpenAI (${dep})`,
+      description: 'Chat deployment in your Azure OpenAI resource',
+      category: 'azure',
+      quality: 'Org deployment',
+      costMultiplier: '—',
+      approxPerCall: '—'
+    }));
   }
 
   /**
@@ -68,19 +70,44 @@ class LLMRouter {
     return cleaned;
   }
 
-  /** Check if OpenAI is available */
+  /** True when Azure OpenAI chat is configured (name kept for callers). */
   _hasOpenAI() {
-    return !!process.env.OPENAI_API_KEY;
+    return this.provider !== null;
   }
 
-  _getClient() {
-    if (!this.client) {
-      if (!process.env.OPENAI_API_KEY) {
-        throw new Error('OPENAI_API_KEY not configured. Set it in your .env file.');
+  _getAzureClient() {
+    if (!this._azureClient) {
+      if (!llmProvider.isAzureOpenAIConfigured()) {
+        throw new Error('Azure OpenAI not configured. Set AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, and AZURE_OPENAI_CHAT_DEPLOYMENT.');
       }
-      this.client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+      this._azureClient = new AzureOpenAI({
+        endpoint: llmProvider.normalizeAzureEndpoint(process.env.AZURE_OPENAI_ENDPOINT),
+        apiKey: process.env.AZURE_OPENAI_API_KEY,
+        apiVersion: process.env.AZURE_OPENAI_API_VERSION || process.env.OPENAI_API_VERSION || '2024-10-21'
+      });
     }
-    return this.client;
+    return this._azureClient;
+  }
+
+  /**
+   * Single-turn chat. Used by self-healing and other callers.
+   */
+  async completeChat({ system, user, maxTokens = 512, temperature = 0.2 }) {
+    if (this.provider !== 'azure') {
+      throw new Error('Azure OpenAI is not configured. Set AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, and AZURE_OPENAI_CHAT_DEPLOYMENT.');
+    }
+    const client = this._getAzureClient();
+    const deployment = this._resolveChatDeployment(this.models.planning);
+    const completion = await client.chat.completions.create({
+      model: deployment,
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: user }
+      ],
+      max_tokens: maxTokens,
+      temperature
+    });
+    return (completion.choices[0]?.message?.content || '').trim();
   }
 
   /**
@@ -88,10 +115,11 @@ class LLMRouter {
    */
   async planAutomation(requirements, testData, businessRules) {
     if (!this._hasOpenAI()) return this._heuristicPlan(requirements, testData, businessRules);
-    return this._callLLM(
-      this.models.planning,
-      'PLAN AUTOMATION TEST STRATEGY',
-      `
+    try {
+      return await this._callLLM(
+        this.models.planning,
+        'PLAN AUTOMATION TEST STRATEGY',
+        `
         Requirements:
         ${JSON.stringify(requirements, null, 2)}
 
@@ -108,7 +136,11 @@ class LLMRouter {
         4. Data requirements
         5. Risk assessment
       `
-    );
+      );
+    } catch (error) {
+      console.warn(`[LLM] Falling back to heuristic for planning: ${error.message}`);
+      return this._heuristicPlan(requirements, testData, businessRules);
+    }
   }
 
   /**
@@ -321,7 +353,7 @@ RESPOND IN THIS EXACT JSON FORMAT:
 
   /**
    * Analyze page screenshot + DOM to detect selectors and workflows
-   * Uses GPT-4o vision for multimodal understanding
+   * Uses Azure OpenAI chat deployment (vision-capable model) for multimodal understanding
    *
    * @param {object} pageData - Output from PageCrawler._collectPageIntelligence
    * @param {string} pageData.screenshot.base64 - Base64-encoded PNG screenshot
@@ -587,8 +619,16 @@ RESPOND IN THIS EXACT JSON FORMAT:
 
     let frameworkInfo = '';
     if (frameworkContext) {
+      const healingBlock = frameworkContext.healingLessons
+        ? `
+
+PRIOR SELF-HEAL & TEST-RUN RECTIFICATIONS (same framework — you MUST respect these when choosing flows and locators):
+${frameworkContext.healingLessons}
+`
+        : '';
+
       frameworkInfo = `
-EXISTING FRAMEWORK STRUCTURE (follow this exactly):
+EXISTING FRAMEWORK STRUCTURE (this is the single source of truth — do not invent a different architecture):
 
 CUSTOM FIXTURES (utility/customFixtures.ts):
 ${frameworkContext.fixtures || 'No fixtures'}
@@ -599,11 +639,11 @@ ${frameworkContext.wrapper || 'No wrapper'}
 AVAILABLE PAGE OBJECTS:
 ${Object.entries(frameworkContext.existingPages || {}).map(([name, content]) => `--- ${name} ---\n${content}`).join('\n\n')}
 
-EXISTING TESTS (follow this pattern exactly):
+EXISTING TESTS (copy the SAME style: imports, path depth, fixture names, credentials/dotenv, test structure):
 ${Object.entries(frameworkContext.existingTests || {}).map(([name, content]) => `--- ${name} ---\n${content}`).join('\n\n')}
 
 LOCATORS:
-${frameworkContext.locators || 'No locators file'}`;
+${frameworkContext.locators || 'No locators file'}${healingBlock}`;
     }
 
     const prompt = `
@@ -619,13 +659,18 @@ CRITICAL RULES (this framework is ESM — "type": "module" — so ALL relative i
 1. Import { test } from "../utility/customFixtures.js" (NOT from @playwright/test).
 2. Import { expect } from "@playwright/test" ONLY if assertions are needed.
 3. Import locators with: import { locators } from "../pages/locators.js";
-4. Use the custom fixtures declared in customFixtures.ts (e.g. lop, wp, hp, lp, clp, vp) as destructured test parameters.
-5. Use ONLY the page-object methods that actually exist in the given page classes. Do NOT invent methods.
-6. Do NOT use raw page.locator(...) calls; delegate to page-object methods. Use locators.X ONLY inside page-object internal methods, not in specs.
+4. Use ONLY the custom fixtures declared in customFixtures.ts (e.g. lop, wp, hp, lp, clp, vp) as destructured test parameters — same names and order style as EXISTING TESTS.
+5. Use ONLY the page-object methods that actually exist on the page classes shown above. Do NOT invent methods or constructor patterns not present in those files.
+6. Do NOT use raw page.locator(...) in the spec; call page-object methods only. Locators belong inside page objects, not duplicated in specs.
 7. Do NOT wrap the entire test body in try/catch — let Playwright surface errors.
-8. NEVER reference locators that are not present in the LOCATORS section. If you must, add a TODO comment identifying the missing key instead of guessing.
-9. Follow the EXACT file/coding pattern of existing tests shown above (dotenv import, credentials loader, single test.only block, destructured fixtures).
-10. If new page objects are needed, list them under "newPageObjectsNeeded" but still generate the test using existing fixtures/methods where possible.
+8. NEVER reference locators keys that are not present in the LOCATORS section. If something is missing, add a TODO comment instead of guessing.
+9. Treat EXISTING TESTS as a template: same folder-relative paths, same dotenv path pattern if present, same credential loading pattern, same test.describe/test structure unless the repo uses a single test block — mirror it exactly.
+10. If new page objects are needed, list them under "newPageObjectsNeeded" but still generate the test using ONLY existing fixtures/methods where possible.
+11. NO new frameworks, no alternate import roots, no mixing CommonJS require(), no @playwright/test as test source.
+12. Continue the suite as the next natural test file: naming, describe titles, and step granularity should match sibling specs.
+13. If PRIOR SELF-HEAL block lists old => new selectors, generate steps that would succeed with the NEW selector pattern (via existing page methods / locators), not the obsolete OLD selector.
+14. When requirements are ambiguous, prefer the smallest change that extends existing coverage using existing page objects.
+15. Output must be drop-in runnable in this repo without manual import fixes.
 
 RESPOND IN THIS EXACT JSON FORMAT:
 {
@@ -763,32 +808,36 @@ await lop.clickLogin()
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const response = await this._getClient().chat.completions.create({
-          model,
+        if (this.provider !== 'azure') {
+          throw new Error('Azure OpenAI is not configured (AZURE_OPENAI_* env vars).');
+        }
+        const client = this._getAzureClient();
+        const deployment = this._resolveChatDeployment(model);
+        const completion = await client.chat.completions.create({
+          model: deployment,
           messages,
-          temperature: 0.3,
           max_tokens: maxTokens,
-          response_format: { type: 'json_object' }
+          temperature: 0.3
         });
-
-        const content = response.choices[0].message.content;
+        const content = (completion.choices[0]?.message?.content || '').trim();
         let parsed;
         try {
-          parsed = JSON.parse(content);
+          const jsonMatch = content.match(/\{[\s\S]*\}/);
+          if (jsonMatch) parsed = JSON.parse(jsonMatch[0]);
         } catch {
           parsed = null;
         }
-
+        const u = completion.usage || {};
         return {
           success: true,
-          model,
+          model: deployment,
           task,
           content,
           parsed,
           usage: {
-            promptTokens: response.usage.prompt_tokens,
-            completionTokens: response.usage.completion_tokens,
-            totalTokens: response.usage.total_tokens
+            promptTokens: u.prompt_tokens || 0,
+            completionTokens: u.completion_tokens || 0,
+            totalTokens: u.total_tokens || 0
           },
           timestamp: new Date().toISOString()
         };
@@ -811,41 +860,20 @@ await lop.clickLogin()
     const maxRetries = 3;
     let lastError;
 
+    // Try primary model first
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const response = await this._getClient().chat.completions.create({
-          model,
-          messages: [
-            {
-              role: 'system',
-              content: 'You are an expert QA automation engineer. Provide detailed, production-ready solutions.'
-            },
-            {
-              role: 'user',
-              content: prompt
-            }
-          ],
-          temperature: 0.7,
-          max_tokens: maxTokens
-        });
-
-        return {
-          success: true,
-          model,
-          task,
-          content: response.choices[0].message.content,
-          usage: {
-            promptTokens: response.usage.prompt_tokens,
-            completionTokens: response.usage.completion_tokens,
-            totalTokens: response.usage.total_tokens
-          },
-          timestamp: new Date().toISOString()
-        };
+        console.log(`[LLM] Attempt ${attempt + 1}/${maxRetries} - Model: ${model}, Task: ${task}`);
+        
+        const result = await this._tryTextGeneration(model, prompt, maxTokens);
+        return result;
       } catch (error) {
         lastError = error;
+        console.error(`[LLM] Error on attempt ${attempt + 1}: ${error.message}`);
         if (attempt < maxRetries - 1) {
-          // Exponential backoff
-          await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+          const delay = Math.pow(2, attempt) * 1000;
+          console.log(`[LLM] Retrying in ${delay}ms...`);
+          await new Promise(resolve => setTimeout(resolve, delay));
         }
       }
     }
@@ -853,7 +881,45 @@ await lop.clickLogin()
     throw new Error(`LLM call failed after ${maxRetries} retries: ${lastError.message}`);
   }
 
-  // ─── Heuristic fallbacks (no OpenAI key needed) ────────────────────
+  /**
+   * Attempt text generation with a specific model
+   * @private
+   */
+  async _tryTextGeneration(model, prompt, maxTokens) {
+    if (this.provider !== 'azure') {
+      throw new Error('Azure OpenAI is not configured. Set AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, and AZURE_OPENAI_CHAT_DEPLOYMENT.');
+    }
+    const deployment = this._resolveChatDeployment(model);
+    const client = this._getAzureClient();
+    const completion = await client.chat.completions.create({
+      model: deployment,
+      messages: [
+        {
+          role: 'system',
+          content: 'You are an expert QA automation engineer. Provide detailed, production-ready solutions. Follow instructions precisely.'
+        },
+        { role: 'user', content: prompt }
+      ],
+      max_tokens: Math.min(maxTokens, 8192),
+      temperature: 0.7
+    });
+    const text = (completion.choices[0]?.message?.content || '').trim();
+    const u = completion.usage || {};
+    return {
+      success: true,
+      model: deployment,
+      task: 'TEXT_GENERATION',
+      content: text,
+      usage: {
+        promptTokens: u.prompt_tokens || 0,
+        completionTokens: u.completion_tokens || 0,
+        totalTokens: u.total_tokens || 0
+      },
+      timestamp: new Date().toISOString()
+    };
+  }
+
+  // ─── Heuristic fallbacks (no Azure OpenAI configured) ────────────────────
 
   _makeResult(task, content, parsed) {
     return {
@@ -939,7 +1005,7 @@ await lop.clickLogin()
       selectors,
       formFlows,
       navigationMap: interactiveElements.filter(e => e.tag === 'A' && e.href).slice(0, 10).map(e => `${title} -> ${e.text || e.href} via link`),
-      _note: 'Generated by heuristic analysis (no OpenAI key). Add OPENAI_API_KEY for AI-powered analysis.'
+      _note: 'Generated by heuristic analysis (no LLM configured). Set AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, and AZURE_OPENAI_CHAT_DEPLOYMENT for AI-powered analysis.'
     };
 
     return this._makeResult('ANALYZE PAGE SELECTORS & WORKFLOW (heuristic)', parsed, parsed);
@@ -991,7 +1057,7 @@ await lop.clickLogin()
     const parsed = {
       applicationName: pagesData[0]?.title || 'Web Application',
       workflows,
-      _note: 'Generated by heuristic analysis (no OpenAI key). Add OPENAI_API_KEY for AI-powered analysis.'
+      _note: 'Generated by heuristic analysis (no LLM configured). Set AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, and AZURE_OPENAI_CHAT_DEPLOYMENT for AI-powered analysis.'
     };
 
     return this._makeResult('DETECT APPLICATION WORKFLOWS (heuristic)', parsed, parsed);
@@ -1068,7 +1134,7 @@ ${methodsCode}
 - Selector stability: Medium (use data-testid for reliability)
 - Flakiness risk: Low-Medium (add proper waits)
 
-_Note: This is a heuristic plan. Add OPENAI_API_KEY for AI-powered planning._`;
+_Note: This is a heuristic plan. Set Azure OpenAI environment variables for AI-powered planning._`;
 
     return this._makeResult('PLAN AUTOMATION TEST STRATEGY (heuristic)', content, null);
   }
@@ -1116,7 +1182,7 @@ _Note: This is a heuristic plan. Add OPENAI_API_KEY for AI-powered planning._`;
 
 // Heuristic-generated Playwright test
 // Requirements: ${reqText.slice(0, 100)}
-// Add OPENAI_API_KEY for AI-generated scripts
+// Set Azure OpenAI env vars for AI-generated scripts
 
 test.describe('Automated Tests', () => {
   test('should load page and verify title', async ({ page }) => {
@@ -1175,7 +1241,7 @@ ${errorLogs.length > 0 ? errorLogs.map(l => `- ${typeof l === 'string' ? l : l.t
 ### Recommendations
 ${failed > 0 ? '- Review failed test selectors — they may need updating\n- Check if the application UI has changed\n- Add explicit waits for dynamic content' : '- All tests passed. Consider adding more edge cases.'}
 
-_Note: Heuristic analysis. Add OPENAI_API_KEY for AI-powered insights._`;
+_Note: Heuristic analysis. Set Azure OpenAI environment variables for AI-powered insights._`;
 
     return this._makeResult('ANALYZE TEST RESULTS (heuristic)', content, null);
   }

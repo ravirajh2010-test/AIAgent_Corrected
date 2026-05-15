@@ -5,11 +5,14 @@ const ADOService = require('../services/ado/adoService');
 const SettingsController = require('./settingsController');
 const PageCrawler = require('../services/execution/pageCrawler');
 const LLMRouter = require('../services/llm/llmRouter');
+const { isRagIndexingAvailable } = require('../services/llm/llmProvider');
 const OrchestrationStore = require('../services/orchestration/orchestrationStore');
 const DomRAG = require('../services/rag/domRAG');
+const HealingHistory = require('../services/healing/healingHistory');
 
 const FRAMEWORKS_DIR = path.join(__dirname, '../../frameworks');
 const ARTIFACTS_DIR = path.join(__dirname, '../../data');
+const healingHistory = new HealingHistory();
 
 class OrchestrationController {
   constructor() {
@@ -20,7 +23,7 @@ class OrchestrationController {
 
   async _buildRagLocatorContext(requirementsText) {
     try {
-      if (!process.env.OPENAI_API_KEY) return '';
+      if (!isRagIndexingAvailable()) return '';
       if (!requirementsText) return '';
       const results = await this.rag.query(requirementsText, { topK: 8 });
       if (!results.length) return '';
@@ -40,7 +43,7 @@ class OrchestrationController {
 
   async _ragSuggestAlternates(failureHints) {
     try {
-      if (!process.env.OPENAI_API_KEY) return [];
+      if (!isRagIndexingAvailable()) return [];
       if (!failureHints?.selector && !failureHints?.action) return [];
       const queryParts = [];
       if (failureHints.action) queryParts.push(`action:${failureHints.action}`);
@@ -232,7 +235,7 @@ class OrchestrationController {
     const frameworkDir = path.join(FRAMEWORKS_DIR, payload.frameworkName);
     if (!fs.existsSync(frameworkDir)) throw new Error(`Framework ${payload.frameworkName} not found`);
 
-    const context = this._getFrameworkContext(frameworkDir);
+    const context = this._getFrameworkContext(frameworkDir, payload.frameworkName);
     const ragLocatorContext = await this._buildRagLocatorContext(requirementsText);
     const enrichedRequirements = ragLocatorContext
       ? `${requirementsText}\n\nRAG LOCATOR CONTEXT (prefer these proven selectors when possible):\n${ragLocatorContext}`
@@ -355,7 +358,7 @@ class OrchestrationController {
     return methods;
   }
 
-  _getFrameworkContext(fwDir) {
+  _getFrameworkContext(fwDir, frameworkName) {
     const readIf = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf-8') : null);
     const pagesDir = path.join(fwDir, 'pages');
     const testsDir = path.join(fwDir, 'tests');
@@ -367,17 +370,26 @@ class OrchestrationController {
       }
     }
     if (fs.existsSync(testsDir)) {
-      for (const name of fs.readdirSync(testsDir).filter((f) => f.endsWith('.ts')).slice(0, 4)) {
+      const testFiles = fs
+        .readdirSync(testsDir)
+        .filter((f) => f.endsWith('.ts'))
+        .sort();
+      for (const name of testFiles.slice(0, 10)) {
         existingTests[name] = readIf(path.join(testsDir, name));
       }
     }
-    return {
+    const ctx = {
       locators: readIf(path.join(fwDir, 'pages', 'locators.ts')),
       fixtures: readIf(path.join(fwDir, 'utility', 'customFixtures.ts')),
       wrapper: readIf(path.join(fwDir, 'utility', 'playwrightWrapper.ts')),
       existingPages,
       existingTests
     };
+    if (frameworkName) {
+      const healingLessons = healingHistory.buildPromptContext(frameworkName);
+      if (healingLessons) ctx.healingLessons = healingLessons;
+    }
+    return ctx;
   }
 
   async _runAcrossBrowsers(frameworkName, testFile, payload) {

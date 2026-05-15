@@ -5,34 +5,39 @@
  * retrieval-augmented locator generation and self-healing.
  *
  * Design:
- *  - Embedding: OpenAI text-embedding-3-small
- *  - Storage:   Local JSON index per saved crawl, written alongside the crawl file
- *  - Scope:     Each interactive element = one retrievable chunk
+ *  - Embedding: Azure OpenAI embeddings deployment
+ *  - Storage:   Local JSON index per saved crawl
  *  - Similarity: cosine similarity over stored vectors
  */
 
 const fs = require('fs');
 const path = require('path');
-const OpenAI = require('openai');
+const { AzureOpenAI } = require('openai');
+const llmProvider = require('../llm/llmProvider');
 
 const SAVED_CRAWLS_DIR = path.join(__dirname, '../../../data/savedCrawls');
 const INDEX_DIR = path.join(__dirname, '../../../data/ragIndexes');
-const EMBED_MODEL = process.env.OPENAI_EMBEDDING_MODEL || 'text-embedding-3-small';
-const EMBED_BATCH = 64;
+const EMBED_BATCH = 32;
 
 class DomRAG {
   constructor() {
-    this.client = null;
+    this._azureClient = null;
   }
 
-  _getClient() {
-    if (!this.client) {
-      if (!process.env.OPENAI_API_KEY) {
-        throw new Error('OPENAI_API_KEY not configured — cannot build RAG index.');
+  _getAzureEmbedClient() {
+    if (!this._azureClient) {
+      if (!llmProvider.isAzureEmbeddingsConfigured()) {
+        throw new Error(
+          'Azure embeddings not configured — set AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT (plus AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT).'
+        );
       }
-      this.client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+      this._azureClient = new AzureOpenAI({
+        endpoint: llmProvider.normalizeAzureEndpoint(process.env.AZURE_OPENAI_ENDPOINT),
+        apiKey: process.env.AZURE_OPENAI_API_KEY,
+        apiVersion: process.env.AZURE_OPENAI_API_VERSION || process.env.OPENAI_API_VERSION || '2024-10-21'
+      });
     }
-    return this.client;
+    return this._azureClient;
   }
 
   _ensureDirs() {
@@ -44,10 +49,6 @@ class DomRAG {
     return path.join(INDEX_DIR, `${base}.index.json`);
   }
 
-  /**
-   * Convert an interactive element into a compact natural-language description
-   * that captures intent for semantic search. Preserves DOM metadata for retrieval.
-   */
   _describeElement(el, page) {
     const parts = [];
     if (el.tag) parts.push(`<${el.tag}>`);
@@ -64,10 +65,6 @@ class DomRAG {
     return `${parts.join(' ')} ${pageHint}`.trim();
   }
 
-  /**
-   * Build best-effort Playwright locator candidates for an element, ordered by
-   * reliability. Self-healing picks the next one when the current locator breaks.
-   */
   _locatorCandidates(el) {
     const esc = (v) => String(v || '').replace(/"/g, '\\"').trim();
     const tag = el.tag || 'div';
@@ -91,9 +88,29 @@ class DomRAG {
   }
 
   async _embedBatch(texts) {
-    const client = this._getClient();
-    const result = await client.embeddings.create({ model: EMBED_MODEL, input: texts });
-    return result.data.map((d) => d.embedding);
+    if (!llmProvider.isAzureEmbeddingsConfigured()) {
+      throw new Error(
+        'Azure embeddings not configured. Set AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT, AZURE_OPENAI_API_KEY, and AZURE_OPENAI_ENDPOINT.'
+      );
+    }
+
+    try {
+      const deployment = (process.env.AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT || '').trim();
+      console.log(`[RAG] Embedding ${texts.length} texts with Azure deployment: ${deployment}`);
+      const client = this._getAzureEmbedClient();
+      const res = await client.embeddings.create({
+        model: deployment,
+        input: texts
+      });
+      const rows = (res.data || []).slice().sort((a, b) => a.index - b.index);
+      const vectors = rows.map((r) => r.embedding);
+      console.log(`[RAG] Successfully embedded ${vectors.length} texts (Azure)`);
+      return vectors;
+    } catch (error) {
+      console.error(`[RAG] Embedding error: ${error.message}`);
+      console.error('[RAG] Full error:', error);
+      throw new Error(`Failed to embed texts: ${error.message}`);
+    }
   }
 
   async _embedAll(texts) {
@@ -106,10 +123,6 @@ class DomRAG {
     return vectors;
   }
 
-  /**
-   * Build (or rebuild) a per-element index for a saved crawl file.
-   * @param {string} crawlFilename - filename inside data/savedCrawls
-   */
   async buildIndex(crawlFilename) {
     this._ensureDirs();
     const crawlPath = path.join(SAVED_CRAWLS_DIR, crawlFilename);
@@ -147,10 +160,12 @@ class DomRAG {
       }
     }
 
+    const embedLabel = `azure:${(process.env.AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT || '').trim()}`;
+
     if (chunks.length === 0) {
       const emptyIndex = {
         source: crawlFilename,
-        embeddingModel: EMBED_MODEL,
+        embeddingModel: embedLabel || 'azure:unknown',
         createdAt: new Date().toISOString(),
         chunks: []
       };
@@ -163,13 +178,13 @@ class DomRAG {
 
     const indexPayload = {
       source: crawlFilename,
-      embeddingModel: EMBED_MODEL,
+      embeddingModel: embedLabel,
       createdAt: new Date().toISOString(),
       chunks: indexed
     };
 
     const indexPath = this._indexPathFor(crawlFilename);
-    fs.writeFileSync(indexPath, JSON.stringify(indexPayload), 'utf-8');
+    fs.writeFileSync(indexPath, JSON.stringify(indexPayload, 'utf-8'));
 
     return {
       indexed: indexed.length,
@@ -179,7 +194,9 @@ class DomRAG {
   }
 
   _cosine(a, b) {
-    let dot = 0, na = 0, nb = 0;
+    let dot = 0;
+    let na = 0;
+    let nb = 0;
     for (let i = 0; i < a.length; i++) {
       dot += a[i] * b[i];
       na += a[i] * a[i];
@@ -197,20 +214,19 @@ class DomRAG {
 
   _loadAllIndexes() {
     if (!fs.existsSync(INDEX_DIR)) return [];
-    return fs.readdirSync(INDEX_DIR)
+    return fs
+      .readdirSync(INDEX_DIR)
       .filter((f) => f.endsWith('.index.json'))
       .map((f) => {
-        try { return JSON.parse(fs.readFileSync(path.join(INDEX_DIR, f), 'utf-8')); }
-        catch { return null; }
+        try {
+          return JSON.parse(fs.readFileSync(path.join(INDEX_DIR, f), 'utf-8'));
+        } catch {
+          return null;
+        }
       })
       .filter(Boolean);
   }
 
-  /**
-   * Return the full per-element chunks of an index (without embeddings),
-   * ready for frontend previews. Each chunk already carries the ranked Playwright
-   * locator candidates produced at build time.
-   */
   getIndexChunks(indexFilename) {
     const idx = this._loadIndexFile(indexFilename);
     const chunks = (idx.chunks || []).map((c) => ({
@@ -232,7 +248,8 @@ class DomRAG {
 
   listIndexes() {
     if (!fs.existsSync(INDEX_DIR)) return [];
-    return fs.readdirSync(INDEX_DIR)
+    return fs
+      .readdirSync(INDEX_DIR)
       .filter((f) => f.endsWith('.index.json'))
       .map((f) => {
         const full = path.join(INDEX_DIR, f);
@@ -252,14 +269,6 @@ class DomRAG {
       .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   }
 
-  /**
-   * Retrieve the most relevant elements for a natural-language query.
-   * @param {string} queryText
-   * @param {object} options
-   * @param {string} [options.indexFilename] - restrict to a single index
-   * @param {number} [options.topK=5]
-   * @param {string} [options.pageUrl] - prefer results from this page
-   */
   async query(queryText, options = {}) {
     const { indexFilename, topK = 5, pageUrl } = options;
     const [queryVec] = await this._embedAll([queryText]);

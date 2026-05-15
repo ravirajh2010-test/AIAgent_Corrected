@@ -95,6 +95,53 @@ class HealingHistory {
       lastHealing: records.length > 0 ? records[records.length - 1].timestamp : null
     };
   }
+
+  /**
+   * Text block for LLM prompts: successful selector fixes (most recent per old selector)
+   * plus a short tail of failed heals to avoid repeating bad suggestions.
+   */
+  buildPromptContext(frameworkName, options = {}) {
+    const maxSuccess = options.maxSuccess ?? 32;
+    const maxLine = options.maxLineLength ?? 240;
+    const failedTail = options.failedTail ?? 8;
+    const records = this.load(frameworkName);
+    if (!records.length) return '';
+
+    const lines = [];
+    lines.push(
+      'Past self-heal outcomes for this framework. When generating new tests: prefer patterns aligned with NEW selectors; do not reintroduce OLD selectors that were successfully replaced unless the product UI truly reverted.'
+    );
+
+    const byOld = new Map();
+    for (let i = records.length - 1; i >= 0; i--) {
+      const r = records[i];
+      if (!r || !r.oldSelector) continue;
+      if (r.success && r.newSelector && !byOld.has(r.oldSelector)) {
+        byOld.set(r.oldSelector, r);
+      }
+    }
+    let n = 0;
+    for (const r of byOld.values()) {
+      if (n >= maxSuccess) break;
+      const oldS = String(r.oldSelector).slice(0, maxLine);
+      const newS = String(r.newSelector).slice(0, maxLine);
+      const reason = (r.reason || '').slice(0, 140);
+      lines.push(`- OK: ${oldS}  =>  ${newS}${reason ? `  (${reason})` : ''}`);
+      n++;
+    }
+
+    const failed = records.filter((r) => !r.success).slice(-failedTail);
+    if (failed.length) {
+      lines.push('\nRecent unsuccessful heal attempts (treat as weak signals only):');
+      for (const r of failed) {
+        lines.push(
+          `- FAIL: old=${String(r.oldSelector || '').slice(0, maxLine)} new=${String(r.newSelector || '').slice(0, 80)} reason=${String(r.reason || '').slice(0, 120)}`
+        );
+      }
+    }
+
+    return lines.join('\n');
+  }
 }
 
 module.exports = HealingHistory;
