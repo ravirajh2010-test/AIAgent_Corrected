@@ -81,8 +81,8 @@ class LLMRouter {
         throw new Error('Azure OpenAI not configured. Set AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, and AZURE_OPENAI_CHAT_DEPLOYMENT.');
       }
       this._azureClient = new AzureOpenAI({
-        endpoint: llmProvider.normalizeAzureEndpoint(process.env.AZURE_OPENAI_ENDPOINT),
-        apiKey: process.env.AZURE_OPENAI_API_KEY,
+        endpoint: llmProvider.getAzureOpenAiEndpoint(),
+        apiKey: llmProvider.getAzureOpenAiApiKey(),
         apiVersion: process.env.AZURE_OPENAI_API_VERSION || process.env.OPENAI_API_VERSION || '2024-10-21'
       });
     }

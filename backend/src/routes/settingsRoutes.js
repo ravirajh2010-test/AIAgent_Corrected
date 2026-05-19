@@ -30,4 +30,9 @@ router.get('/models', (req, res) => {
   res.json({ success: true, data: LLMRouter.getAvailableModels() });
 });
 
+// AI / RAG capability flags (env-based; no live probe)
+router.get('/capabilities', (req, res) => {
+  settingsController.getCapabilities(req, res);
+});
+
 module.exports = router;

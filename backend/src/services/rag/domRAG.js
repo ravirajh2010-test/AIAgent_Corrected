@@ -28,13 +28,17 @@ class DomRAG {
     if (!this._azureClient) {
       if (!llmProvider.isAzureEmbeddingsConfigured()) {
         throw new Error(
-          'Azure embeddings not configured — set AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT (plus AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT).'
+          'Azure embeddings not configured — set AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT or AZURE_OPENAI_EMBEDDING_DEPLOYMENT (plus AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT).'
         );
       }
       this._azureClient = new AzureOpenAI({
-        endpoint: llmProvider.normalizeAzureEndpoint(process.env.AZURE_OPENAI_ENDPOINT),
-        apiKey: process.env.AZURE_OPENAI_API_KEY,
-        apiVersion: process.env.AZURE_OPENAI_API_VERSION || process.env.OPENAI_API_VERSION || '2024-10-21'
+        endpoint: llmProvider.getAzureEmbeddingsEndpoint(),
+        apiKey: llmProvider.getAzureEmbeddingsApiKey(),
+        apiVersion:
+          process.env.AZURE_OPENAI_EMBEDDINGS_API_VERSION ||
+          process.env.AZURE_OPENAI_API_VERSION ||
+          process.env.OPENAI_API_VERSION ||
+          '2024-10-21'
       });
     }
     return this._azureClient;
@@ -90,12 +94,12 @@ class DomRAG {
   async _embedBatch(texts) {
     if (!llmProvider.isAzureEmbeddingsConfigured()) {
       throw new Error(
-        'Azure embeddings not configured. Set AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT, AZURE_OPENAI_API_KEY, and AZURE_OPENAI_ENDPOINT.'
+        'Azure embeddings not configured. Set AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT or AZURE_OPENAI_EMBEDDING_DEPLOYMENT, AZURE_OPENAI_API_KEY, and AZURE_OPENAI_ENDPOINT.'
       );
     }
 
     try {
-      const deployment = (process.env.AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT || '').trim();
+      const deployment = llmProvider.getAzureEmbeddingsDeploymentName();
       console.log(`[RAG] Embedding ${texts.length} texts with Azure deployment: ${deployment}`);
       const client = this._getAzureEmbedClient();
       const res = await client.embeddings.create({
@@ -107,9 +111,24 @@ class DomRAG {
       console.log(`[RAG] Successfully embedded ${vectors.length} texts (Azure)`);
       return vectors;
     } catch (error) {
-      console.error(`[RAG] Embedding error: ${error.message}`);
+      const host = (() => {
+        try {
+          return new URL(llmProvider.getAzureEmbeddingsEndpoint()).host;
+        } catch {
+          return '(invalid endpoint URL)';
+        }
+      })();
+      console.error(`[RAG] Embedding error: ${error.message} (host: ${host})`);
       console.error('[RAG] Full error:', error);
-      throw new Error(`Failed to embed texts: ${error.message}`);
+      let hint = '';
+      const msg = String(error.message || '');
+      if (msg.includes('401')) {
+        hint =
+          ' Check AZURE_OPENAI_API_KEY matches the Keys for this exact hostname; restart the backend after editing .env; do not wrap the key in quotes unless the whole value is quoted once. For a different embeddings host, set AZURE_OPENAI_EMBEDDINGS_ENDPOINT and optionally AZURE_OPENAI_EMBEDDINGS_API_KEY.';
+      } else if (msg.includes('404') && /deployment/i.test(msg)) {
+        hint = ` Set AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT (or AZURE_OPENAI_EMBEDDING_DEPLOYMENT) to the exact deployment name shown in Azure for host "${host}" (not the model catalog name). If deployments were created under another resource (e.g. Foundry *.services.ai.azure.com), point AZURE_OPENAI_ENDPOINT and the key to that same resource, or create an embeddings deployment on this resource.`;
+      }
+      throw new Error(`Failed to embed texts: ${error.message}${hint}`);
     }
   }
 
@@ -160,7 +179,7 @@ class DomRAG {
       }
     }
 
-    const embedLabel = `azure:${(process.env.AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT || '').trim()}`;
+    const embedLabel = `azure:${llmProvider.getAzureEmbeddingsDeploymentName()}`;
 
     if (chunks.length === 0) {
       const emptyIndex = {

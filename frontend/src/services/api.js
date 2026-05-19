@@ -177,7 +177,8 @@ export const settingsService = {
   update: (settings) => apiClient.put('/settings', settings),
   testAdoConnection: (adoConfig) => apiClient.post('/settings/ado/test', adoConfig),
   clearAdoSettings: () => apiClient.delete('/settings/ado'),
-  getModels: () => apiClient.get('/settings/models')
+  getModels: () => apiClient.get('/settings/models'),
+  getCapabilities: () => apiClient.get('/settings/capabilities')
 };
 
 export default apiClient;

@@ -245,6 +245,24 @@ class SettingsController {
       });
     }
   }
+
+  /**
+   * GET /api/settings/capabilities
+   * Which backend AI features are configured (no secrets or hostnames).
+   */
+  getCapabilities(req, res) {
+    const llmProvider = require('../services/llm/llmProvider');
+    res.json({
+      success: true,
+      data: {
+        /** Playwright DOM capture always available when the server runs. */
+        domCrawl: true,
+        azureChatConfigured: llmProvider.isAzureOpenAIConfigured(),
+        azureEmbeddingsConfigured: llmProvider.isAzureEmbeddingsConfigured(),
+        ragIndexingAvailable: llmProvider.isRagIndexingAvailable()
+      }
+    });
+  }
 }
 
 module.exports = SettingsController;

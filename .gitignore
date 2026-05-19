@@ -1,1 +1,5 @@
-
+# Local secrets — do not commit
+backend/.env
+.env
+.env.local
+.env.*.local

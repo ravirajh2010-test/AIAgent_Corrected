@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { crawlService, frameworkService } from '../services/api';
+import { crawlService, frameworkService, settingsService } from '../services/api';
 import { useApp } from '../context/AppContext';
 
 const PageCrawler = () => {
@@ -47,12 +47,25 @@ const PageCrawler = () => {
   const [ragIndexes, setRagIndexes] = useState([]);
   const [rebuildingRag, setRebuildingRag] = useState(null);
 
+  /** From GET /api/settings/capabilities — explains why only "Crawl" works without Azure. */
+  const [capabilities, setCapabilities] = useState(null);
+
   // Load frameworks and cache on mount
   useEffect(() => {
     loadFrameworks();
     loadCrawlCache();
     loadRagIndexes();
+    loadCapabilities();
   }, []);
+
+  const loadCapabilities = async () => {
+    try {
+      const res = await settingsService.getCapabilities();
+      setCapabilities(res.data?.data || null);
+    } catch {
+      setCapabilities(null);
+    }
+  };
 
   const loadRagIndexes = async () => {
     try {
@@ -411,6 +424,28 @@ const PageCrawler = () => {
           Crawl once and cache only what is needed for automation. Continue selector/workflow/page creation in Plan Automation.
         </p>
       </div>
+
+      {capabilities && !capabilities.azureChatConfigured && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          <p className="font-medium">Only “Crawl Page” works until Azure OpenAI is configured</p>
+          <p className="mt-1 text-amber-900/90">
+            DOM crawling uses Playwright and does not call Azure. Selector analysis, workflow detection, page-object generation, script generation, and self-healing all need{' '}
+            <code className="bg-white/80 px-1 rounded">AZURE_OPENAI_API_KEY</code>, <code className="bg-white/80 px-1 rounded">AZURE_OPENAI_ENDPOINT</code>, and{' '}
+            <code className="bg-white/80 px-1 rounded">AZURE_OPENAI_CHAT_DEPLOYMENT</code> in <code className="bg-white/80 px-1 rounded">backend/.env</code>, then restart the backend.
+            See <code className="bg-white/80 px-1 rounded">docs/AZURE_OPENAI.md</code>.
+          </p>
+        </div>
+      )}
+
+      {capabilities && capabilities.azureChatConfigured && !capabilities.azureEmbeddingsConfigured && (
+        <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-950">
+          <p className="font-medium">RAG / reindex needs an embeddings deployment</p>
+          <p className="mt-1 text-sky-900/90">
+            Saving a crawl and building a locator index call Azure embeddings. Set <code className="bg-white/80 px-1 rounded">AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT</code> or{' '}
+            <code className="bg-white/80 px-1 rounded">AZURE_OPENAI_EMBEDDING_DEPLOYMENT</code> (and a valid key for your endpoint), then restart the backend.
+          </p>
+        </div>
+      )}
 
       {/* Recent Crawls Cache */}
       {crawlCacheList.length > 0 && (

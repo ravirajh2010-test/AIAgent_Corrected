@@ -24,6 +24,10 @@ Set these in `backend/.env`. See `backend/.env.example` for a full template incl
 | `AZURE_OPENAI_ENDPOINT` | Yes | Resource endpoint, e.g. `https://your-resource.openai.azure.com` (no trailing path) |
 | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Yes | Deployment name used for chat / vision / JSON tasks |
 | `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` | For RAG | Deployment name for crawl indexes and semantic locator search |
+| `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` | No | Same as above (singular **Embedding**); supported as an alias if your `.env` uses that name |
+| `AZURE_OPENAI_EMBEDDINGS_ENDPOINT` | No | If embeddings are on a different host than chat (rare), set this; otherwise `AZURE_OPENAI_ENDPOINT` is used |
+| `AZURE_OPENAI_EMBEDDINGS_API_KEY` | No | If set, used for embeddings only; otherwise `AZURE_OPENAI_API_KEY` |
+| `AZURE_OPENAI_EMBEDDINGS_API_VERSION` | No | Overrides `AZURE_OPENAI_API_VERSION` / `OPENAI_API_VERSION` **only** for embedding requests |
 | `AZURE_OPENAI_API_VERSION` | No | Defaults to `2024-10-21`; must match a [supported REST API version](https://learn.microsoft.com/azure/ai-services/openai/reference) for your resource |
 | `OPENAI_API_VERSION` | No | Alternative to `AZURE_OPENAI_API_VERSION` if your org standardizes on this name |
 
@@ -54,7 +58,8 @@ If chat is configured but embeddings are not, AI text features work; RAG index b
 ## Troubleshooting
 
 - **401 / 403** — Wrong or expired key; or deployment name does not exist on the resource.
-- **404 on deployment** — `AZURE_OPENAI_CHAT_DEPLOYMENT` / `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` must match the **deployment** name in Azure OpenAI Studio, not only the base model name.
+- **401 on crawl / reindex (“Failed to embed texts”)** — The key must belong to the **same** hostname you set in `AZURE_OPENAI_ENDPOINT` (or `AZURE_OPENAI_EMBEDDINGS_ENDPOINT`). For **Microsoft Foundry** (`https://<resource>.services.ai.azure.com`), copy **Key 1** or **Key 2** from that resource’s **Keys and Endpoint** (or the key shown on the deployment) and paste into `AZURE_OPENAI_API_KEY` with **no** extra spaces or duplicate quotes. **Restart the backend** after changing `.env`. If you pasted the endpoint with a trailing `/openai`, remove it — the SDK adds `/openai` itself (double `/openai` breaks auth). If chat works but embeddings still 401, try `AZURE_OPENAI_EMBEDDINGS_API_VERSION=2025-04-01-preview` (some Foundry regions expect a newer data-plane version for embeddings).
+- **404 on deployment** (“The API deployment for this resource does not exist”) — `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` / `AZURE_OPENAI_CHAT_DEPLOYMENT` must match a deployment that exists on **the same** resource as `AZURE_OPENAI_ENDPOINT`. A common mistake is copying deployment names from **Microsoft Foundry** (`*.services.ai.azure.com`) while `AZURE_OPENAI_ENDPOINT` still points at a **different** classic resource (`*.openai.azure.com`). Fix: either create an embeddings deployment on the classic resource and use that name, or set endpoint + key to the resource where those deployments actually live (and use `AZURE_OPENAI_EMBEDDINGS_ENDPOINT` if chat and embeddings are split across hosts).
 - **`api-version` errors** — Set `AZURE_OPENAI_API_VERSION` to a version your region and model support (see Microsoft docs).
 - **Endpoint** — Use the resource endpoint from Azure Portal (`https://<resource>.openai.azure.com`). Do not append `/openai` manually; the SDK adds the path.
 
