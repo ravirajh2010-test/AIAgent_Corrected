@@ -276,8 +276,19 @@ const PageCrawler = () => {
     setSaveSuccess(null);
 
     try {
+      if (!selectedFramework) {
+        setError('Select a framework before generating a page object.');
+        setLoading(false);
+        return;
+      }
       const response = await crawlService.generatePageObject(url, pageName, intent, selectedFramework, _buildAuthOptions(), activeCacheKey);
-      setPageObjectResult(response.data.data);
+      const data = response.data.data || {};
+      setPageObjectResult(data);
+      if (data.saveError) {
+        setError(data.saveError);
+      } else if (data.savedToFramework?.filename) {
+        setSaveSuccess(data.savedToFramework);
+      }
       dispatch({
         type: 'SET_CRAWL_CONTEXT',
         payload: {
@@ -285,7 +296,7 @@ const PageCrawler = () => {
           cacheKey: activeCacheKey || null,
           intent,
           options: _buildAuthOptions(),
-          pageObject: response.data.data
+          pageObject: data
         }
       });
       loadCrawlCache();
@@ -299,13 +310,21 @@ const PageCrawler = () => {
 
   const handleSavePageToFramework = async () => {
     if (!pageObjectResult || !selectedFramework) return;
+    if (pageObjectResult.savedToFramework?.filepath) {
+      setSaveSuccess(pageObjectResult.savedToFramework);
+      return;
+    }
     setSavingPage(true);
     setSaveSuccess(null);
 
     try {
-      const po = pageObjectResult.pageObject;
+      const po = pageObjectResult.pageObject || pageObjectResult;
       const className = po.className || pageName;
-      const content = po.pageContent || JSON.stringify(po, null, 2);
+      const content = po.pageContent || '';
+      if (!content.trim()) {
+        setError('No generated TypeScript to save. Generate the page object again.');
+        return;
+      }
       const locators = po.locators || {};
       const parentClass = po.parentClass || null;
 

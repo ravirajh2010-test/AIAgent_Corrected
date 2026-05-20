@@ -13,7 +13,7 @@ const AutomationPlan = () => {
   const [addingToCode, setAddingToCode] = useState({});
   const [addedPages, setAddedPages] = useState({});
   const [frameworks, setFrameworks] = useState([]);
-  const [selectedFramework, setSelectedFramework] = useState('POM_Nov25');
+  const [selectedFramework, setSelectedFramework] = useState('');
   const [editingPage, setEditingPage] = useState(null); // index of page being edited
   const [crawlPlanning, setCrawlPlanning] = useState(false);
   const [crawlAnalysis, setCrawlAnalysis] = useState(null);
@@ -513,7 +513,12 @@ const AutomationPlan = () => {
 
   const handleGeneratePageFromCrawl = async () => {
     if (!state.crawlContext?.url || !crawlPageName.trim()) return;
+    if (!selectedFramework) {
+      dispatch({ type: 'SET_ERROR', payload: 'Select a framework in the dropdown above before generating a page.' });
+      return;
+    }
     setCrawlGeneratingPage(true);
+    dispatch({ type: 'SET_ERROR', payload: null });
     try {
       const response = await crawlService.generatePageObject(
         state.crawlContext.url,
@@ -523,18 +528,39 @@ const AutomationPlan = () => {
         state.crawlContext.options || {},
         state.crawlContext.cacheKey || null
       );
-      const pageObj = response.data.data?.pageObject || {};
-      await frameworkService.savePage(
-        selectedFramework,
-        crawlPageName.trim(),
-        pageObj.className || crawlPageName.trim(),
-        pageObj.pageContent || '',
-        pageObj.locators || {},
-        pageObj.parentClass || null
-      );
-      dispatch({ type: 'SET_ERROR', payload: { success: true, message: `✅ Generated and saved ${crawlPageName.trim()} from cached crawl` } });
+      const data = response.data.data || {};
+      const saveErr = data.saveError;
+      const saved = data.savedToFramework;
+
+      if (saveErr) {
+        throw new Error(saveErr);
+      }
+      if (!saved?.filepath) {
+        const pageObj = data.pageObject || {};
+        await frameworkService.savePage(
+          selectedFramework,
+          crawlPageName.trim(),
+          pageObj.className || crawlPageName.trim(),
+          pageObj.pageContent || '',
+          pageObj.locators || {},
+          pageObj.parentClass || null
+        );
+      }
+
+      const fileLabel = saved?.filename || crawlPageName.trim();
+      const pathLabel = saved?.filepath ? ` → ${saved.filepath}` : '';
+      dispatch({
+        type: 'SET_ERROR',
+        payload: {
+          success: true,
+          message: `✅ Saved ${fileLabel} to ${selectedFramework}/pages/${fileLabel}${pathLabel}`
+        }
+      });
     } catch (error) {
-      dispatch({ type: 'SET_ERROR', payload: error.response?.data?.error || 'Failed to generate page from cached crawl' });
+      dispatch({
+        type: 'SET_ERROR',
+        payload: error.response?.data?.error || error.message || 'Failed to generate page from cached crawl'
+      });
     } finally {
       setCrawlGeneratingPage(false);
     }
@@ -864,7 +890,8 @@ const AutomationPlan = () => {
               />
               <button
                 onClick={handleGeneratePageFromCrawl}
-                disabled={crawlGeneratingPage || !crawlPageName.trim()}
+                disabled={crawlGeneratingPage || !crawlPageName.trim() || !selectedFramework}
+                title={!selectedFramework ? 'Select a framework first' : undefined}
                 className="px-3 py-2 text-xs bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50"
               >
                 {crawlGeneratingPage ? 'Generating...' : 'Generate Page from Crawl'}

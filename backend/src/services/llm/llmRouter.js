@@ -5,6 +5,7 @@
 
 const { AzureOpenAI } = require('openai');
 const llmProvider = require('./llmProvider');
+const { screenshotToDataUrl } = require('../../utils/screenshotForVision');
 
 class LLMRouter {
   constructor() {
@@ -362,6 +363,18 @@ RESPOND IN THIS EXACT JSON FORMAT:
    * @param {Array}  pageData.forms - Detected form structures
    * @param {string} [intent] - Optional: what the user wants to test (e.g. "login flow")
    */
+  /** Build vision message content: image + text when screenshot file exists, else DOM-only text. */
+  _visionUserContent(textPrompt, screenshot) {
+    const dataUrl = screenshotToDataUrl(screenshot);
+    if (!dataUrl) {
+      return `${textPrompt}\n\n(Note: page screenshot was not available — use the DOM data only.)`;
+    }
+    return [
+      { type: 'image_url', image_url: { url: dataUrl, detail: 'high' } },
+      { type: 'text', text: textPrompt }
+    ];
+  }
+
   async analyzePageForSelectors(pageData, intent = '') {
     if (!this._hasOpenAI()) return this._heuristicPageAnalysis(pageData, intent);
     const { interactiveElements, accessibilityTree, forms, screenshot } = pageData;
@@ -412,19 +425,7 @@ RESPOND IN THIS EXACT JSON FORMAT:
       },
       {
         role: 'user',
-        content: [
-          {
-            type: 'image_url',
-            image_url: {
-              url: `data:${screenshot.mimeType};base64,${screenshot.base64}`,
-              detail: 'high'
-            }
-          },
-          {
-            type: 'text',
-            text: textPrompt
-          }
-        ]
+        content: this._visionUserContent(textPrompt, screenshot)
       }
     ];
 
@@ -489,16 +490,7 @@ RESPOND IN THIS EXACT JSON FORMAT:
       },
       {
         role: 'user',
-        content: mainScreenshot ? [
-          {
-            type: 'image_url',
-            image_url: {
-              url: `data:${mainScreenshot.mimeType};base64,${mainScreenshot.base64}`,
-              detail: 'high'
-            }
-          },
-          { type: 'text', text: textPrompt }
-        ] : textPrompt
+        content: this._visionUserContent(textPrompt, mainScreenshot)
       }
     ];
 
@@ -596,10 +588,7 @@ RESPOND IN THIS EXACT JSON FORMAT:
       },
       {
         role: 'user',
-        content: screenshot ? [
-          { type: 'image_url', image_url: { url: `data:${screenshot.mimeType};base64,${screenshot.base64}`, detail: 'high' } },
-          { type: 'text', text: textPrompt }
-        ] : textPrompt
+        content: this._visionUserContent(textPrompt, screenshot)
       }
     ];
 

@@ -272,6 +272,145 @@ class FrameworkController {
   }
 
   /**
+   * Turn a user label like "landing page" into LandingPage (POM class name).
+   * @static
+   */
+  static pageNameToClassName(pageName) {
+    const words = String(pageName || '')
+      .trim()
+      .replace(/[^a-zA-Z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+    if (!words.length) return 'GeneratedPage';
+    const base = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+    return /Page$/i.test(base) ? base : `${base}Page`;
+  }
+
+  /** File stem for pages/NN-landingPage.ts style names. */
+  static pageNameToFileStem(pageName) {
+    const cls = FrameworkController.pageNameToClassName(pageName);
+    return cls.charAt(0).toLowerCase() + cls.slice(1);
+  }
+
+  /**
+   * Normalize LLM output (parsed JSON, raw string, or nested pageContent).
+   * @static
+   */
+  static normalizeGeneratedPageObject(pageObject) {
+    let po = pageObject?.parsed ?? null;
+    if (!po && typeof pageObject?.content === 'string') {
+      try {
+        const jsonMatch = pageObject.content.match(/\{[\s\S]*\}/);
+        if (jsonMatch) po = JSON.parse(jsonMatch[0]);
+      } catch {
+        po = null;
+      }
+    }
+    if (typeof po === 'string') {
+      try {
+        po = JSON.parse(po);
+      } catch {
+        po = null;
+      }
+    }
+    let pageContent = (po?.pageContent && String(po.pageContent).trim()) || '';
+    if (!pageContent && po?.content && String(po.content).includes('export ')) {
+      pageContent = String(po.content).trim();
+    }
+    if (!pageContent && typeof pageObject?.content === 'string' && pageObject.content.includes('export class')) {
+      pageContent = pageObject.content.trim();
+    }
+    return {
+      className: po?.className || null,
+      parentClass: po?.parentClass || null,
+      locators: po?.locators && typeof po.locators === 'object' ? po.locators : {},
+      pageContent,
+      domMismatch: Boolean(po?.domMismatch),
+      domMismatchReason: po?.domMismatchReason || ''
+    };
+  }
+
+  /**
+   * Write a page object file under backend/frameworks/<name>/pages/.
+   * @returns {{ filename, filepath, className, locatorsAdded }}
+   */
+  writePageToFramework(frameworkName, { pageName, className, content, locators, parentClass }) {
+    if (!pageName || !content) {
+      throw new Error('pageName and content are required');
+    }
+
+    const trimmed = String(content).trim();
+    if (
+      trimmed === '// Full TypeScript page class file content' ||
+      trimmed.startsWith('<REPLACE THIS') ||
+      (!trimmed.includes('class ') && !trimmed.includes('export '))
+    ) {
+      throw new Error(
+        'AI returned placeholder content instead of actual code. Please try generating the page object again.'
+      );
+    }
+
+    const fwDir = path.join(FRAMEWORKS_DIR, frameworkName);
+    if (!fs.existsSync(fwDir)) {
+      throw new Error(`Framework "${frameworkName}" not found`);
+    }
+
+    const pagesDir = path.join(fwDir, 'pages');
+    if (!fs.existsSync(pagesDir)) {
+      fs.mkdirSync(pagesDir, { recursive: true });
+    }
+
+    const existingPages = fs.readdirSync(pagesDir).filter((f) => /^\d{2}-/.test(f));
+    const maxNum = existingPages.reduce((max, f) => {
+      const num = parseInt(f.split('-')[0], 10);
+      return num > max ? num : max;
+    }, 0);
+    const nextNum = String(maxNum + 1).padStart(2, '0');
+
+    const resolvedClassName = className || FrameworkController.pageNameToClassName(pageName);
+    const fileStem = FrameworkController.pageNameToFileStem(pageName);
+    const filename = `${nextNum}-${fileStem}.ts`;
+    const filepath = path.join(pagesDir, filename);
+
+    let finalContent = content;
+    const wrapperPath = path.join(fwDir, 'utility', 'playwrightWrapper.ts');
+    if (fs.existsSync(wrapperPath)) {
+      if (/extends\s+PWWrapper/.test(finalContent) && !/import\s*\{[^}]*PWWrapper[^}]*\}/.test(finalContent)) {
+        finalContent = `import { PWWrapper } from "../utility/playwrightWrapper";\n${finalContent}`;
+      }
+    }
+    if (/locators\.\w+/.test(finalContent) && !/import\s*\{[^}]*locators[^}]*\}/.test(finalContent)) {
+      finalContent = `import { locators } from './locators.js';\n${finalContent}`;
+    }
+    if (/:\s*Page\b/.test(finalContent) && !/import\s*\{[^}]*Page[^}]*\}/.test(finalContent)) {
+      finalContent = `import { Page } from '@playwright/test';\n${finalContent}`;
+    }
+    finalContent = this._normalizeLocatorsImport(finalContent);
+
+    fs.writeFileSync(filepath, finalContent, 'utf-8');
+
+    if (locators && Object.keys(locators).length > 0) {
+      this._updateLocators(path.join(pagesDir, 'locators.ts'), locators);
+    }
+
+    if (resolvedClassName) {
+      this._updateFixtures(
+        path.join(fwDir, 'utility', 'customFixtures.ts'),
+        resolvedClassName,
+        filename,
+        parentClass
+      );
+    }
+
+    return {
+      filename,
+      filepath,
+      className: resolvedClassName,
+      locatorsAdded: locators ? Object.keys(locators).length : 0
+    };
+  }
+
+  /**
    * POST /api/framework/:name/save-page
    * Save a generated page object into the framework's pages/ folder
    * and update locators.ts + customFixtures.ts
@@ -281,94 +420,18 @@ class FrameworkController {
       const { name } = req.params;
       const { pageName, className, content, locators, parentClass } = req.body;
 
-      if (!pageName || !content) {
-        return res.status(400).json({ success: false, error: 'pageName and content are required' });
-      }
-
-      // Reject placeholder content that the LLM failed to fill in
-      const trimmed = content.trim();
-      if (trimmed === '// Full TypeScript page class file content' || 
-          trimmed.startsWith('<REPLACE THIS') || 
-          (!trimmed.includes('class ') && !trimmed.includes('export '))) {
-        return res.status(400).json({ 
-          success: false, 
-          error: 'AI returned placeholder content instead of actual code. Please try generating the page object again.' 
-        });
-      }
-
-      const fwDir = path.join(FRAMEWORKS_DIR, name);
-      if (!fs.existsSync(fwDir)) {
-        return res.status(404).json({ success: false, error: `Framework "${name}" not found` });
-      }
-
-      const pagesDir = path.join(fwDir, 'pages');
-      if (!fs.existsSync(pagesDir)) {
-        fs.mkdirSync(pagesDir, { recursive: true });
-      }
-
-      // Determine next page number
-      const existingPages = fs.readdirSync(pagesDir).filter(f => /^\d{2}-/.test(f));
-      const maxNum = existingPages.reduce((max, f) => {
-        const num = parseInt(f.split('-')[0], 10);
-        return num > max ? num : max;
-      }, 0);
-      const nextNum = String(maxNum + 1).padStart(2, '0');
-
-      // Safe filename
-      let safePageName = pageName.replace(/[^a-zA-Z0-9_\-.]/g, '');
-      if (!safePageName.endsWith('.ts')) {
-        safePageName += '.ts';
-      }
-      const filename = `${nextNum}-${safePageName}`;
-      const filepath = path.join(pagesDir, filename);
-
-      // Ensure required imports are present in generated page content
-      let finalContent = content;
-      const wrapperPath = path.join(fwDir, 'utility', 'playwrightWrapper.ts');
-      if (fs.existsSync(wrapperPath)) {
-        // Check if content extends PWWrapper but is missing the import
-        if (/extends\s+PWWrapper/.test(finalContent) && !/import\s*\{[^}]*PWWrapper[^}]*\}/.test(finalContent)) {
-          finalContent = `import { PWWrapper } from "../utility/playwrightWrapper";\n${finalContent}`;
-        }
-      }
-      // Ensure locators import if content references locators.xxx
-      if (/locators\.\w+/.test(finalContent) && !/import\s*\{[^}]*locators[^}]*\}/.test(finalContent)) {
-        finalContent = `import { locators } from './locators.js';\n${finalContent}`;
-      }
-      // Ensure Page import from @playwright/test if referenced
-      if (/:\s*Page\b/.test(finalContent) && !/import\s*\{[^}]*Page[^}]*\}/.test(finalContent)) {
-        finalContent = `import { Page } from '@playwright/test';\n${finalContent}`;
-      }
-      finalContent = this._normalizeLocatorsImport(finalContent);
-
-      fs.writeFileSync(filepath, finalContent, 'utf-8');
-
-      // Update locators.ts if new locators provided
-      if (locators && Object.keys(locators).length > 0) {
-        this._updateLocators(path.join(pagesDir, 'locators.ts'), locators);
-      }
-
-      // Update customFixtures.ts to add the new page fixture
-      if (className) {
-        this._updateFixtures(
-          path.join(fwDir, 'utility', 'customFixtures.ts'),
-          className,
-          filename,
-          parentClass
-        );
-      }
-
-      res.json({
-        success: true,
-        data: {
-          filename,
-          filepath,
-          className: className || null,
-          locatorsAdded: locators ? Object.keys(locators).length : 0
-        }
+      const data = this.writePageToFramework(name, {
+        pageName,
+        className,
+        content,
+        locators,
+        parentClass
       });
+
+      res.json({ success: true, data });
     } catch (error) {
-      res.status(500).json({ success: false, error: error.message });
+      const status = /not found/i.test(error.message) ? 404 : /placeholder|required/i.test(error.message) ? 400 : 500;
+      res.status(status).json({ success: false, error: error.message });
     }
   }
 

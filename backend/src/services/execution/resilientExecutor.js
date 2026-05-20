@@ -543,7 +543,8 @@ RESPOND IN THIS EXACT JSON:
               {
                 type: 'image_url',
                 image_url: {
-                  url: `data:${screenshot.mimeType};base64,${screenshot.base64}`,
+                  url: require('../../utils/screenshotForVision').screenshotToDataUrl(screenshot) ||
+                    `data:image/png;base64,${screenshot.base64}`,
                   detail: 'high'
                 }
               },

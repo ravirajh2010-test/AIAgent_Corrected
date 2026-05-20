@@ -5,8 +5,10 @@ import { HomePage } from "../pages/03-homePage.js";
 import { LeadPage } from "../pages/04-leadPage.js";
 import { CreateLeadPage } from "../pages/05-createLeadPage.js";
 import { ViewLeadPage } from "../pages/06-viewLeadPage.js";
+import { lander } from "../pages/11-landerPage";
 
 type myFixtures ={
+    lander:lander,
     lop:LoginPage,
     wp:WelcomePage,
     hp:HomePage,

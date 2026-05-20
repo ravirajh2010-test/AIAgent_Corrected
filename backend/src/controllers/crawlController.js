@@ -7,6 +7,8 @@ const PageCrawler = require('../services/execution/pageCrawler');
 const LLMRouter = require('../services/llm/llmRouter');
 const { isRagIndexingAvailable } = require('../services/llm/llmProvider');
 const DomRAG = require('../services/rag/domRAG');
+const FrameworkController = require('./frameworkController');
+const { ensureScreenshotForVision } = require('../utils/screenshotForVision');
 const fs = require('fs');
 const path = require('path');
 
@@ -123,6 +125,14 @@ class CrawlController {
     return this.crawlCache.find(c => c.key === key) || null;
   }
 
+  /** Reload screenshot base64 from uploads/ when cache only has filename/path. */
+  _ensurePageDataForVision(pageData) {
+    if (!pageData) return pageData;
+    const shot = ensureScreenshotForVision(pageData.screenshot);
+    if (shot) return { ...pageData, screenshot: shot };
+    return pageData;
+  }
+
   /**
    * Crawl a URL or return cached result
    * @private
@@ -226,6 +236,8 @@ class CrawlController {
         return res.status(500).json({ success: false, error: 'Failed to crawl page' });
       }
 
+      pageData = this._ensurePageDataForVision(pageData);
+
       // Step 2: Send to GPT-4o vision for analysis
       const analysis = await this.llm.analyzePageForSelectors(pageData, intent);
 
@@ -264,8 +276,10 @@ class CrawlController {
       // Step 1: Crawl with depth to discover linked pages
       const crawlResult = await this.crawler.crawlPage(url, { ...options, maxDepth: 1 });
 
+      const pagesForVision = (crawlResult.pages || []).map((p) => this._ensurePageDataForVision(p));
+
       // Step 2: Analyze workflows across all crawled pages
-      const analysis = await this.llm.detectApplicationWorkflow(crawlResult.pages, intent);
+      const analysis = await this.llm.detectApplicationWorkflow(pagesForVision, intent);
 
       res.json({
         success: true,
@@ -316,6 +330,8 @@ class CrawlController {
         return res.status(500).json({ success: false, error: 'Failed to crawl page' });
       }
 
+      pageData = this._ensurePageDataForVision(pageData);
+
       // Step 2: Get framework context if available
       let frameworkContext = null;
       if (frameworkName) {
@@ -331,7 +347,28 @@ class CrawlController {
       // Step 4: Parse the generated content
       const analysis = await this.llm.analyzePageForSelectors(pageData, intent);
 
-      const parsedPO = pageObject.parsed || pageObject.content;
+      const normalizedPO = FrameworkController.normalizeGeneratedPageObject(pageObject);
+
+      let savedToFramework = null;
+      let saveError = null;
+      if (frameworkName) {
+        if (!normalizedPO.pageContent) {
+          saveError = 'Generated page had no TypeScript content to save. Try again or use a shorter page name.';
+        } else {
+          try {
+            const fc = new FrameworkController();
+            savedToFramework = fc.writePageToFramework(frameworkName, {
+              pageName,
+              className: normalizedPO.className || FrameworkController.pageNameToClassName(pageName),
+              content: normalizedPO.pageContent,
+              locators: normalizedPO.locators,
+              parentClass: normalizedPO.parentClass
+            });
+          } catch (err) {
+            saveError = err.message;
+          }
+        }
+      }
 
       res.json({
         success: true,
@@ -343,11 +380,16 @@ class CrawlController {
             elementCount: pageData.interactiveElements.length,
             formCount: pageData.forms.length
           },
-          pageObject: parsedPO,
+          pageObject: {
+            ...normalizedPO,
+            className: normalizedPO.className || FrameworkController.pageNameToClassName(pageName)
+          },
+          savedToFramework,
+          saveError,
           analysis: analysis.parsed || analysis.content,
           usage: pageObject.usage,
-          domMismatch: parsedPO?.domMismatch || false,
-          domMismatchReason: parsedPO?.domMismatchReason || null,
+          domMismatch: normalizedPO.domMismatch,
+          domMismatchReason: normalizedPO.domMismatchReason || null,
           fromCache
         }
       });
